@@ -2,12 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Made Donut Bet · Staff</title>
+<meta name="theme-color" content="#926f4f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE warm, plain, counter-side tool. IDEA the paper handover slip between kitchen and counter, now signed twice.
-   PICTURE the working screen itself. COLOUR white, chocolate, logo gold, red only for missing. TYPE Josefin Sans (logo lettering) + Nunito Sans.
+   PICTURE the working screen itself. COLOUR the logo's brown #926f4f and white (official theme), red only for missing. TYPE Josefin Sans (logo lettering) + Nunito Sans.
    LAYOUT top bar, tabs, one calm column of cards; tables scroll on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16100c);--card:light-dark(#faf6f1,#211813);--ink:light-dark(#2a1a10,#f1e7dc);--mut:light-dark(#7a6656,#b9a593);--br:light-dark(#4a2c1a,#e2c3a0);--gold:light-dark(#8f7140,#cfae73);--line:light-dark(#e8ddd2,#3a2c22);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdeceb,#3a1a18)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a140f);--card:light-dark(#f8f3ee,#241b14);--ink:light-dark(#33251a,#f3ebe2);--mut:light-dark(#6f5a48,#bba895);--br:#926f4f;--on:#fff;--acc:light-dark(#926f4f,#d2b394);--gold:var(--acc);--line:light-dark(#e9dfd5,#3b2e24);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdeceb,#3a1a18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -18,12 +19,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.top{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);background:var(--br);color:var(--bg)}
-.top svg{width:34px;height:34px;flex:none}.top b{font:600 20px/1 "Josefin Sans";letter-spacing:.04em}.top small{display:block;opacity:.8;font-size:13px}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);background:var(--br);color:var(--on)}
+.top img{height:48px;width:auto;flex:none;display:block}.hero{display:block;height:130px;width:auto;margin:6px auto 20px}.top b{font:600 20px/1 "Josefin Sans";letter-spacing:.04em}.top small{display:block;opacity:.8;font-size:13px}
 .top .who{margin-left:auto;text-align:right;font-size:14px}.top .who button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 10px;margin-top:4px;min-height:36px}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
 nav button{flex:none;border:0;background:none;padding:10px 14px;border-radius:999px;min-height:44px;color:var(--mut);font-weight:700}
-nav button.on{background:var(--br);color:var(--bg)}
+nav button.on{background:var(--br);color:var(--on)}
 main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .note{color:var(--mut);font-size:14px;margin:.2em 0 1em}
@@ -31,8 +32,8 @@ main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
 .row:first-of-type{border-top:0}.row .nm{flex:1 1 160px;font-weight:700}.row .nm small{display:block;font-weight:400;color:var(--mut)}
 input[type=number],input[type=password],input[type=text],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:44px}
 input[type=number]{width:90px;text-align:right}
-.btn{border:0;background:var(--br);color:var(--bg);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
-.btn.alt{background:none;color:var(--br);border:1px solid var(--br)}.btn.warn{background:var(--bad)}
+.btn{border:0;background:var(--br);color:var(--on);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.alt{background:none;color:var(--acc);border:1px solid var(--acc)}.btn.warn{background:var(--bad)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .grid button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;min-height:64px;text-align:left;font-weight:700}
@@ -43,13 +44,13 @@ input[type=number]{width:90px;text-align:right}
 .shift .loss{grid-column:1/-1;color:var(--bad);font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
 th{font-size:13px;color:var(--mut);font-weight:700}td.neg{color:var(--bad);font-weight:700}
-.big{font:600 clamp(30px,6vw,44px)/1 "Josefin Sans";color:var(--br)}.big.neg{color:var(--bad)}
+.big{font:600 clamp(30px,6vw,44px)/1 "Josefin Sans";color:var(--acc)}.big.neg{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .issue{background:var(--badbg);color:var(--bad);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}
 .err{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bad);color:#fff;padding:10px 16px;border-radius:10px;display:none;max-width:90vw}
 </style>
 <header class="top">
-  <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 37V19a9 9 0 0 1 18 0v18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <img src="logo.png" alt="MADE est. 1980">
   <div><b>MADE DONUT BET</b><small>Staff system</small></div>
   <div class="who" id="who"></div>
 </header>
@@ -250,7 +251,7 @@ V.login=()=>{
   if(S.pick){const s=staff(S.pick);return `<div class="card" style="max-width:420px;margin:auto"><h2>${esc(s.name)}</h2><p class="note">${t(!s.needsPin?'Enter your PIN.':'First time: choose a 6-digit PIN you will remember.')}</p>
   <form data-form="pin"><input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="6" aria-label="PIN" style="width:100%;font-size:24px;letter-spacing:.4em;text-align:center"><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1">${t(!s.needsPin?'Log in':'Set PIN')}</button><button type="button" class="btn alt" data-a="unpick">${t('Back')}</button></div></form></div>`}
   if(!S.staff.length)return `<div class="card"><h2>No staff yet</h2><p class="note">The staff list is empty. Ask Claude to load the starter staff.</p></div>`;
-  return `<h2>Who is working? · ማን ነው የሚሰራው?</h2><p class="note">Tap your name. · ስምዎን ይንኩ።</p>`+Object.keys(ROLES).map(r=>{const l=S.staff.filter(s=>s.role===r&&s.active!==false);return l.length?`<h3 style="margin-top:18px">${ROLES[r]} · ${AM[ROLES[r]]}</h3><div class="grid">${l.map(s=>`<button data-a="pick" data-id="${esc(s.id)}">${esc(s.name)}<small>${s.note?esc(s.note)+' · ':''}${!s.needsPin?(s.lang==='am'?AM['PIN set']:'PIN set'):(s.lang==='am'?AM['New: set PIN']:'New: set PIN')}</small></button>`).join('')}</div>`:''}).join('');
+  return `<img class="hero" src="logo.png" alt="MADE est. 1980"><h2>Who is working? · ማን ነው የሚሰራው?</h2><p class="note">Tap your name. · ስምዎን ይንኩ።</p>`+Object.keys(ROLES).map(r=>{const l=S.staff.filter(s=>s.role===r&&s.active!==false);return l.length?`<h3 style="margin-top:18px">${ROLES[r]} · ${AM[ROLES[r]]}</h3><div class="grid">${l.map(s=>`<button data-a="pick" data-id="${esc(s.id)}">${esc(s.name)}<small>${s.note?esc(s.note)+' · ':''}${!s.needsPin?(s.lang==='am'?AM['PIN set']:'PIN set'):(s.lang==='am'?AM['New: set PIN']:'New: set PIN')}</small></button>`).join('')}</div>`:''}).join('');
 };
 V.send=()=>{
   const mine=S.moves.filter(m=>m.type==='handover'&&!m.confirmAt);
