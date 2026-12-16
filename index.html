@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Made Donut Bet · Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, plain, counter-side tool. IDEA the paper handover slip between kitchen and counter, now signed twice.
+   PICTURE the working screen itself. COLOUR white, chocolate, logo gold, red only for missing. TYPE Josefin Sans (logo lettering) + Nunito Sans.
+   LAYOUT top bar, tabs, one calm column of cards; tables scroll on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16100c);--card:light-dark(#faf6f1,#211813);--ink:light-dark(#2a1a10,#f1e7dc);--mut:light-dark(#7a6656,#b9a593);--br:light-dark(#4a2c1a,#e2c3a0);--gold:light-dark(#8f7140,#cfae73);--line:light-dark(#e8ddd2,#3a2c22);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdeceb,#3a1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Josefin Sans",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:26px}h3{font-size:19px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);background:var(--br);color:var(--bg)}
+.top svg{width:34px;height:34px;flex:none}.top b{font:600 20px/1 "Josefin Sans";letter-spacing:.04em}.top small{display:block;opacity:.8;font-size:13px}
+.top .who{margin-left:auto;text-align:right;font-size:14px}.top .who button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 10px;margin-top:4px;min-height:36px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+nav button{flex:none;border:0;background:none;padding:10px 14px;border-radius:999px;min-height:44px;color:var(--mut);font-weight:700}
+nav button.on{background:var(--br);color:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.note{color:var(--mut);font-size:14px;margin:.2em 0 1em}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:first-of-type{border-top:0}.row .nm{flex:1 1 160px;font-weight:700}.row .nm small{display:block;font-weight:400;color:var(--mut)}
+input[type=number],input[type=password],input[type=text],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:44px}
+input[type=number]{width:90px;text-align:right}
+.btn{border:0;background:var(--br);color:var(--bg);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.alt{background:none;color:var(--br);border:1px solid var(--br)}.btn.warn{background:var(--bad)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;min-height:64px;text-align:left;font-weight:700}
+.grid button small{display:block;font-weight:400;color:var(--mut)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.chip.flagged{background:var(--badbg);color:var(--bad);border-color:var(--bad)}.chip.balanced,.chip.cleared{color:var(--gold);border-color:var(--gold)}
+.shift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.shift .loss{grid-column:1/-1;color:var(--bad);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mut);font-weight:700}td.neg{color:var(--bad);font-weight:700}
+.big{font:600 clamp(30px,6vw,44px)/1 "Josefin Sans";color:var(--br)}.big.neg{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.issue{background:var(--badbg);color:var(--bad);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}
+.err{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bad);color:#fff;padding:10px 16px;border-radius:10px;display:none;max-width:90vw}
+</style>
+<header class="top">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 37V19a9 9 0 0 1 18 0v18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <div><b>MADE DONUT BET</b><small>Staff system</small></div>
+  <div class="who" id="who"></div>
+</header>
+<nav id="nav" hidden></nav>
+<main id="app"><div class="card"><h2>Connecting…</h2><p class="note">Loading staff, menu and shifts.</p></div></main>
+<div class="err" id="err" role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const app=document.getElementById('app'),nav=document.getElementById('nav'),who=document.getElementById('who'),errEl=document.getElementById('err');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hm=t=>t?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—';
+const dfmt=t=>new Date(t).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});
+const birr=n=>Math.round(n).toLocaleString()+' Br';
+const AM={
+'Owner / admin':'ባለቤት / አድሚን','Manager':'ማናጀር','Accountant':'አካውንታንት','Chef':'ሼፍ','Cake counter':'ኬክ ካውንተር','Cashier':'ካሽየር',
+'Send to counter':'ወደ ካውንተር ላክ','Returns':'ተመላሾች','Today':'ዛሬ','My shift':'የኔ ሺፍት','Enter sales':'ሽያጭ አስገባ','Shifts':'ሺፍቶች','Weekly report':'ሳምንታዊ ሪፖርት','Log out':'ውጣ',
+'Enter your PIN.':'ፒንዎን ያስገቡ።','First time: choose a 6-digit PIN you will remember.':'የመጀመሪያ ጊዜ፡ የማይረሱትን ባለ 6 ቁጥር ፒን ይምረጡ።','Log in':'ግባ','Set PIN':'ፒን አስቀምጥ','Back':'ተመለስ','PIN set':'ፒን አለ','New: set PIN':'አዲስ፡ ፒን ያስገቡ',
+'Enter how many of each item you are handing over now. The counter confirms each line.':'አሁን የሚያስረክቡትን የእያንዳንዱን እቃ ብዛት ያስገቡ። ካውንተሩ እያንዳንዱን ያረጋግጣል።',
+'Donuts':'ዶናት','Baked & savory':'ኬክ እና ሳቮሪ','Waiting for the counter to confirm':'ካውንተሩ እስኪያረጋግጥ በመጠበቅ ላይ','{q} sent at {t} by {n}':'{q} ተልኳል · {t} · {n}','Cancel':'ሰርዝ','Nothing waiting.':'የሚጠበቅ የለም።',
+'Returns to confirm':'የሚረጋገጡ ተመላሾች','Count what the counter brings back. Change the number if it is different, then confirm.':'ካውንተሩ የመለሰውን ይቁጠሩ። ቁጥሩ ከተለየ ያስተካክሉ፣ ከዚያ ያረጋግጡ።',
+'Confirm':'አረጋግጥ','No returns waiting.':'የሚጠበቅ ተመላሽ የለም።','uses one {x}':'አንድ {x} ይጠቀማል','Waste':'የተበላሸ (waste)','Overnight leftover':'ለነገ ያደረ','{r} · {q} from {n} at {t}':'{r} · {q} ከ{n} · {t}',
+'Item':'እቃ','Type':'አይነት','Sent':'የተላከ','Time':'ሰዓት','To counter':'ወደ ካውንተር','Return':'ተመላሽ','waiting':'በመጠበቅ ላይ','Nothing yet today.':'ዛሬ እስካሁን ምንም የለም።',
+'Start your shift':'ሺፍትዎን ይጀምሩ','Count the display and boxes together with {n}. Their closing count is filled in. Change any number that is different.':'ዲስፕሌዩን እና ሳጥኖቹን ከ{n} ጋር አብረው ይቁጠሩ። የመዝጊያ ቆጠራቸው ተሞልቷል። የተለየ ቁጥር ካለ ያስተካክሉ።',
+'Count everything on the display and in the boxes.':'በዲስፕሌው እና በሳጥኖቹ ያለውን ሁሉ ይቁጠሩ።','Start shift':'ሺፍት ጀምር','{n} has the counter':'ካውንተሩ በ{n} እጅ ነው',
+'Their shift started at {t}. When they close it with a count, you can start yours.':'ሺፍታቸው {t} ላይ ጀምሯል። በቆጠራ ሲዘጉት የእርስዎን መጀመር ይችላሉ።',
+'From the chef':'ከሼፉ የመጣ','Count each delivery. Change the number if you got a different amount, then confirm.':'የመጣውን እያንዳንዱን ይቁጠሩ። የተለየ ብዛት ከደረሰዎት ቁጥሩን ያስተካክሉ፣ ከዚያ ያረጋግጡ።',
+'chef sent {q} at {t}':'ሼፉ {q} ልኳል · {t}','Return to the chef':'ወደ ሼፉ መልስ','Waste, and at the end of the day everything left over. The chef confirms the count.':'የተበላሸውን፣ እና በቀኑ መጨረሻ የቀረውን ሁሉ። ሼፉ ቆጠራውን ያረጋግጣል።',
+'Qty':'ብዛት','Send back':'መልስ','This shift so far':'ይህ ሺፍት እስካሁን','Started {t} by {n}.':'{t} ላይ በ{n} ተጀምሯል።','Opening':'መነሻ','From chef':'ከሼፍ','Free':'ነፃ','Returned':'የተመለሰ','Nothing yet.':'እስካሁን ምንም የለም።',
+'Close shift':'ሺፍት ዝጋ','Count what is left on the display and in the boxes, with the next person if someone takes over. At the end of the day, return leftovers to the chef first, so the count is zero.':'በዲስፕሌው እና በሳጥኖቹ የቀረውን ይቁጠሩ። የሚረከብ ሰው ካለ አብራችሁ ቁጠሩ። በቀኑ መጨረሻ መጀመሪያ የቀረውን ለሼፉ ይመልሱ፣ ቆጠራው ዜሮ እንዲሆን።',
+'Tap again to close the shift':'ለመዝጋት እንደገና ይንኩ','← Back':'← ተመለስ',"Sales for {n}'s shift":'የ{n} ሺፍት ሽያጭ',
+'{d}, {a}–{b}. In Odoo POS, filter orders to these times and enter how many of each item were sold.':'{d}፣ {a}–{b}። በOdoo POS ትዕዛዞችን በእነዚህ ሰዓቶች ይለዩ፣ ከእያንዳንዱ እቃ ስንት እንደተሸጠ ያስገቡ።',
+'Save sales':'ሽያጭ አስቀምጥ','Enter sales from Odoo':'ሽያጭ ከOdoo አስገባ','Closed shifts from the last 14 days. In the final website this comes from Odoo automatically.':'ያለፉት 14 ቀናት የተዘጉ ሺፍቶች። በዋናው ዌብሳይት ይህ ከOdoo በራሱ ይመጣል።',
+'entered by {n}':'ያስገባው፡ {n}','Edit':'አስተካክል','No closed shifts yet.':'እስካሁን የተዘጋ ሺፍት የለም።',
+'All shifts':'ሁሉም ሺፍቶች','open':'ክፍት','awaiting sales':'ሽያጭ በመጠበቅ','flagged':'ችግር አለ','balanced':'ትክክል','cleared':'ተጣርቷል','sales by {n}':'ሽያጭ ያስገባው {n}',
+'Sold':'የተሸጠ','Expected':'መሆን ያለበት','Counted':'የተቆጠረ','Diff':'ልዩነት','What needs checking':'መጣራት ያለበት',
+'{p}: {q} missing (expected {e}, counted {c})':'{p}፡ {q} ጎድሏል (መሆን የነበረበት {e}፣ የተቆጠረው {c})','{p}: {q} extra (expected {e}, counted {c})':'{p}፡ {q} ተርፏል (መሆን የነበረበት {e}፣ የተቆጠረው {c})',
+'{p}: shift-change count differs by {q} from the previous closing count':'{p}፡ የሺፍት ርክክብ ቆጠራ ከቀደመው መዝጊያ በ{q} ይለያል',
+'{p}: chef sent {a}, counter received {b}':'{p}፡ ሼፍ {a} ላከ፣ ካውንተር {b} ተቀበለ','{p}: counter returned {a}, chef confirmed {b}':'{p}፡ ካውንተር {a} መለሰ፣ ሼፍ {b} አረጋገጠ',
+'Missing: {u} items · {v}':'የጎደለ፡ {u} እቃ · {v}','Cleared: {s}':'ተጣርቷል፡ {s}','Explained':'ምክንያቱ ታውቋል','Loss':'ኪሳራ','Counting mistake':'የቆጠራ ስህተት','By {n}, {d}':'በ{n}፣ {d}','Reopen':'እንደገና ክፈት',
+'Clear this flag':'ይህን ችግር አጣራ','Write what you found: where the items went, or that it is a loss.':'ያገኙትን ይጻፉ፡ እቃዎቹ የት እንደሄዱ፣ ወይም ኪሳራ መሆኑን።','Clear flag':'አጣርቻለሁ',
+'Newest first. A shift is checked once it is closed and its Odoo sales are entered.':'አዲሱ ቀድሞ ይታያል። ሺፍት የሚጣራው ተዘግቶ የOdoo ሽያጩ ሲገባ ነው።','{u} missing · {v}':'{u} ጎድሏል · {v}',
+'No shifts yet. The first one starts when a counter staff member logs in and counts the display.':'እስካሁን ሺፍት የለም። የመጀመሪያው የሚጀምረው የካውንተር ሰራተኛ ገብቶ ዲስፕሌውን ሲቆጥር ነው።',
+'Last 7 days':'ያለፉት 7 ቀናት','items missing':'የጎደሉ እቃዎች','value missing':'የጎደለ ዋጋ','flags still open':'ያልተጣሩ ችግሮች','shifts':'ሺፍቶች','By counter staff':'በካውንተር ሰራተኛ','Name':'ስም','Missing':'የጎደለ','Value':'ዋጋ',
+'No shifts this week.':'በዚህ ሳምንት ሺፍት የለም።','Copy report text':'ሪፖርቱን ኮፒ አድርግ','Copied':'ኮፒ ተደርጓል',
+'Enter at least one quantity.':'ቢያንስ አንድ ብዛት ያስገቡ።','Start a shift first.':'መጀመሪያ ሺፍት ይጀምሩ።','Enter a quantity.':'ብዛት ያስገቡ።','Use 6 digits.':'6 ቁጥር ይጠቀሙ።','Wrong PIN.':'የተሳሳተ ፒን።',
+'A shift is already open.':'ሺፍት አስቀድሞ ተከፍቷል።','Write a short note first.':'መጀመሪያ አጭር ማስታወሻ ይጻፉ።','Could not save. Check your connection.':'ማስቀመጥ አልተቻለም። ኢንተርኔትዎን ያረጋግጡ።','No shift is open.':'ክፍት ሺፍት የለም።',
+'Daily cash':'የዕለት ገንዘብ','Sales day':'የሽያጭ ቀን','Open day':'ቀኑን ክፈት','Pick the sales day the cashier is handing over.':'ካሽየሯ የምታስረክበውን የሽያጭ ቀን ይምረጡ።',
+'1. Odoo Sales Details':'1. የOdoo ሽያጭ ዝርዝር (Sales Details)','Copy each payment total from the Odoo Sales Details report for this day.':'ለዚህ ቀን ከOdoo Sales Details ሪፖርት የእያንዳንዱን ክፍያ ድምር ይቅዱ።',
+'Cash':'ጥሬ ገንዘብ (Cash)','2. Money actually received':'2. በእርግጥ የገባው ገንዘብ','From the bank and Telebirr statements, enter what actually came in for this day.':'ከባንክ እና ከቴሌብር ስቴትመንት ለዚህ ቀን በእርግጥ የገባውን ያስገቡ።',
+'Received':'የገባ','Extra (tip)':'ትርፍ (ቲፕ)','Short':'የጎደለ','3. Tips paid from cash':'3. ከጥሬ ገንዘብ የተከፈለ ቲፕ',
+'Tips that came in through the bank or Telebirr: {v}. Pay them from the cash and write who got each one.':'በባንክ ወይም በቴሌብር የገባ ቲፕ፡ {v}። ከጥሬ ገንዘቡ ይክፈሉ፣ ማን እንደወሰደ ይጻፉ።',
+'Amount':'መጠን','Add tip payment':'የቲፕ ክፍያ ጨምር','Remove':'አስወግድ','Tips paid: {a} of {b}':'የተከፈለ ቲፕ፡ {a} ከ{b}',
+'4. Cash count':'4. የጥሬ ገንዘብ ቆጠራ','Expected in hand: Odoo cash {a} minus tips paid {b} = {c}':'በእጅ መኖር ያለበት፡ የOdoo ጥሬ ገንዘብ {a} ሲቀነስ የተከፈለ ቲፕ {b} = {c}',
+'Counted cash':'የተቆጠረ ጥሬ ገንዘብ','Save count':'ቆጠራ አስቀምጥ','Counted by {n}, {t}':'የቆጠረው {n}፣ {t}',
+'5. Bank deposit':'5. የባንክ ገቢ','After depositing the cash, enter the amount and attach a photo of the bank slip.':'ጥሬ ገንዘቡን ባንክ ካስገቡ በኋላ መጠኑን ያስገቡ እና የባንክ ስሊፕ ፎቶ ያያይዙ።',
+'Bank':'ባንክ','Deposited amount':'የገባው መጠን','Slip photo':'የስሊፕ ፎቶ','Save deposit':'ገቢ አስቀምጥ','Uploading…':'በመጫን ላይ…','View slip':'ስሊፑን እይ','Deposited by {n}, {t}':'ያስገባው {n}፣ {t}',
+'7. Owner check':'7. የባለቤት ማረጋገጫ','Confirm day':'ቀኑን አረጋግጥ','Confirmed by {n}, {t}':'ያረጋገጠው {n}፣ {t}','Waiting for Alazar or Mahlet to confirm.':'አልአዛር ወይም ማህሌት እስኪያረጋግጡ በመጠበቅ ላይ።',
+'started':'ተጀምሯል','counted':'ተቆጥሯል','deposited':'ባንክ ገብቷል','confirmed':'ተረጋግጧል',
+'{c}: {v} less than Odoo. Check for a missing or fake transfer.':'{c}፡ ከOdoo {v} ያነሰ። የጎደለ ወይም የውሸት ዝውውር ካለ ያረጋግጡ።',
+'Tips paid differ from tips received by {v}':'የተከፈለ ቲፕ ከገባው ቲፕ በ{v} ይለያል','Cash count differs by {v}':'የጥሬ ገንዘብ ቆጠራ በ{v} ይለያል',
+'Deposit differs from counted cash by {v}':'የባንክ ገቢ ከተቆጠረው ገንዘብ በ{v} ይለያል','No slip photo yet':'የስሊፕ ፎቶ ገና አልተያያዘም',
+'Days':'ቀናት','No days yet.':'እስካሁን ቀን የለም።','differences':'ልዩነቶች','Total':'ድምር','Enter the counted amount.':'የተቆጠረውን መጠን ያስገቡ።','Enter the deposited amount.':'የገባውን መጠን ያስገቡ።','Could not upload the photo.':'ፎቶውን መጫን አልተቻለም።',
+
+
+'Statements':'ስቴትመንቶች','Upload the bank and Telebirr statements for this day (PDF, CSV or a photo). Claude checks them against Odoo when you ask.':'የዚህን ቀን የባንክ እና የቴሌብር ስቴትመንቶች ይጫኑ (PDF፣ CSV ወይም ፎቶ)። ሲጠይቁ Claude ከOdoo ጋር ያነጻጽራቸዋል።',
+'Upload statement':'ስቴትመንት ጫን','Open':'ክፈት','Choose a file first.':'መጀመሪያ ፋይል ይምረጡ።',
+'{c}: {v} less than Odoo, but the total of all banks matches. Probably logged under the wrong payment method.':'{c}፡ ከOdoo {v} ያነሰ፣ ግን የሁሉም ባንኮች ድምር ይስማማል። ምናልባት በተሳሳተ የክፍያ መንገድ ተመዝግቦ ይሆናል።',
+'All banks together: Odoo {a}, received {b}':'ሁሉም ባንኮች በአንድ ላይ፡ Odoo {a}፣ የገባ {b}',
+
+'3. Bank extra taken from cash':'3. ከጥሬ ገንዘብ የሚቀነስ የባንክ ትርፍ',
+'All banks together received {v} more than Odoo (tips, or money from another day). That amount is taken out of the cash, so the cash to deposit is lower.':'ሁሉም ባንኮች በአንድ ላይ ከOdoo {v} በላይ ተቀብለዋል (ቲፕ ወይም የሌላ ቀን ገንዘብ)። ይህ መጠን ከጥሬ ገንዘቡ ይቀነሳል፣ ስለዚህ ባንክ የሚገባው ጥሬ ገንዘብ ያንሳል።',
+'Count the cash and compare it with Odoo cash: {a}.':'ጥሬ ገንዘቡን ይቁጠሩ እና ከOdoo ጥሬ ገንዘብ ጋር ያነጻጽሩ፡ {a}።',
+'Cash to deposit: Odoo cash {a} minus bank extra {b} = {c}. After depositing, enter the amount and attach a photo of the bank slip.':'ባንክ የሚገባ ጥሬ ገንዘብ፡ የOdoo ጥሬ ገንዘብ {a} ሲቀነስ የባንክ ትርፍ {b} = {c}። ካስገቡ በኋላ መጠኑን ያስገቡ እና የባንክ ስሊፕ ፎቶ ያያይዙ።',
+'Deposit differs from expected by {v}':'የባንክ ገቢው ከሚጠበቀው በ{v} ይለያል',
+
+'Tip sheet':'የቲፕ ወረቀት','Cash note':'የጥሬ ገንዘብ ማስታወሻ',
+'6. Claude check':'6. የClaude ማጣሪያ',
+'When the statements, the tip sheet photo and the cash count are in, ask Claude to match every Odoo receipt to the money that actually came in. Claude lists any receipt with no matching payment, with the table or to-go and who served it.':'ስቴትመንቶቹ፣ የቲፕ ወረቀት ፎቶው እና የጥሬ ገንዘብ ቆጠራው ከገቡ በኋላ፣ Claude እያንዳንዱን የOdoo ደረሰኝ በእርግጥ ከገባው ገንዘብ ጋር እንዲያዛምድ ይጠይቁ። Claude ክፍያ ያልተገኘለትን ደረሰኝ ከጠረጴዛው ወይም ቱ-ጎ እና ማን እንዳስተናገደው ጋር ይዘረዝራል።',
+'Ask Claude to check this day':'Claude ይህን ቀን እንዲያጣራ ይጠይቁ','Requested by {n}, {t}. Claude will post the result here.':'በ{n} ተጠይቋል፣ {t}። Claude ውጤቱን እዚህ ያስቀምጣል።',
+'Checked by Claude, {t}':'በClaude ተጣርቷል፣ {t}','Ask again':'እንደገና ይጠይቁ','Order':'ትዕዛዝ','Where':'የት','Served by':'ያስተናገደው','Problem':'ችግር','No problems found.':'ምንም ችግር አልተገኘም።','Claude found problems':'Claude ችግሮችን አግኝቷል','Transfers to check':'የሚጣሩ ዝውውሮች','Look through the statements and add every transfer that came in before 7:00 or after 21:00, or that is bigger than the largest payment that channel has ever had: {big}. These are often sent by mistake.':'ስቴትመንቶቹን ይመልከቱ፤ ከጠዋቱ 7:00 በፊት ወይም ከምሽቱ 21:00 በኋላ የገባ፣ ወይም በዚያ መንገድ ከተከፈለው ትልቁ ክፍያ የሚበልጥ እያንዳንዱን ዝውውር ይጨምሩ፡ {big}። እነዚህ ብዙ ጊዜ በስህተት የተላኩ ናቸው።',
+'Time':'ሰዓት','Channel':'መንገድ','Who sent it / note':'ላኪ / ማስታወሻ','Outcome':'ውጤት','Add transfer':'ዝውውር ጨምር',
+'Still checking':'እየተጣራ ነው','Ours, customer paid':'የኛ ነው፣ ደንበኛ ከፍሏል','Tip':'ቲፕ','Returned to sender':'ለላኪው ተመልሷል','Not ours, reported':'የኛ አይደለም፣ ሪፖርት ተደርጓል',
+'{c} {v} at {t}: still being checked':'{c} {v} በ{t}፡ እየተጣራ ነው',
+'{c}: {v} more than Odoo. Too much to be tips. Look for a transfer sent by mistake.':'{c}፡ ከOdoo {v} ይበልጣል። ቲፕ ለመሆን በጣም ብዙ ነው። በስህተት የተላከ ዝውውር ይፈልጉ።',};
+const S={staff:[],products:[],shifts:[],moves:[],days:[],paychannels:[],day:null,got:{},me:null,pick:null,tab:null,sel:null,salesSel:null,draft:{},arm:null};
+const isAm=()=>((S.me||S.staff.find(s=>s.id===S.pick))?.lang==='am');
+const t=(s,v)=>{let o=isAm()&&AM[s]?AM[s]:s;if(v)for(const k in v)o=o.split('{'+k+'}').join(v[k]);return o};
+const ROLES={admin:'Owner / admin',manager:'Manager',accountant:'Accountant',chef:'Chef',counter:'Cake counter',cashier:'Cashier'};
+const OV=[['cash','Daily cash'],['overview','Shifts'],['sales','Enter sales'],['week','Weekly report']];
+const TABS={chef:[['send','Send to counter'],['returns','Returns'],['log','Today']],counter:[['shift','My shift']],cashier:[['sales','Enter sales']],accountant:OV,
+ manager:[...OV,['free','Free items']],admin:[...OV,['free','Free items'],['setup','Setup'],['send','Send to counter'],['shift','Counter view'],['returns','Chef returns']]};
+let db=null,pend=false;
+const SB_URL='https://jgzmmywrtsrimvrmtlbe.supabase.co',SB_KEY='sb_publishable_hNMvcfbs7M_Sv8k7K311Zg_p4IDA7K3';
+const SB=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const err=m=>{errEl.textContent=t(m);errEl.style.display='block';setTimeout(()=>errEl.style.display='none',5000)};
+const put=(p,o)=>db.doc(p).set(o).catch(()=>err('Could not save. Check your connection.'));
+const upd=(p,o)=>db.doc(p).update(o).catch(()=>err('Could not save. Check your connection.'));
+const staff=id=>S.staff.find(s=>s.id===id),prod=id=>S.products.find(p=>p.id===id);
+const dn=p=>isAm()&&p.am?p.am+' ('+p.name+')':p.name;
+const sn=id=>staff(id)?.name||'—',pn=id=>{const p=prod(id);return p?dn(p):'Item'};
+const prods=()=>S.products.filter(p=>p.active!==false).sort((a,b)=>(a.cat>b.cat?1:a.cat<b.cat?-1:(a.order||0)-(b.order||0)));
+const stocked=()=>prods().filter(p=>!p.uses);
+const openShift=()=>S.shifts.find(s=>!s.closedAt);
+const D=(k,id,def)=>{const v=S.draft[k]?.[id];return v!==undefined?v:(def??'')};
+const num=(k,id,def)=>{const v=D(k,id,def);return v===''?0:Math.max(0,parseInt(v,10)||0)};
+const chip=s=>`<span class="chip ${s.replace(' ','')}">${esc(t(s))}</span>`;
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)}}
+
+function calc(sh){
+  const mv=S.moves.filter(m=>m.shiftId===sh.id);
+  mv.forEach(m=>m.q2=m.type==='handover'?m.confirmQty:(m.confirmAt?m.confirmQty:m.qty));
+  const sum=f=>mv.filter(f).reduce((a,m)=>a+(+m.q2||0),0);
+  const rows=S.products.filter(p=>!p.uses).map(p=>{
+    const o=+(sh.opening?.[p.id]||0),r=sum(m=>m.type==='handover'&&m.pid===p.id&&m.confirmAt),
+      ret=sum(m=>m.type==='return'&&m.pid===p.id),fr=sum(m=>m.type==='comp'&&m.pid===p.id);
+    let sold=null;if(sh.sales){sold=+(sh.sales[p.id]||0);S.products.filter(q=>q.uses===p.id).forEach(q=>sold+=+(sh.sales[q.id]||0))}
+    const c=sh.closing?+(sh.closing[p.id]||0):null,exp=sold==null?null:o+r-sold-fr-ret,diff=(exp==null||c==null)?null:c-exp;
+    const hd=sh.prevClosing&&sh.prevClosing[p.id]!=null?o-(+sh.prevClosing[p.id]):0;
+    return {p,o,r,ret,fr,sold,c,exp,diff,hd};
+  }).filter(x=>x.o||x.r||x.ret||x.fr||x.sold||x.c||x.hd);
+  const issues=[];
+  rows.forEach(x=>{if(x.diff)issues.push(t(x.diff<0?'{p}: {q} missing (expected {e}, counted {c})':'{p}: {q} extra (expected {e}, counted {c})',{p:dn(x.p),q:Math.abs(x.diff),e:x.exp,c:x.c}));
+    if(x.hd)issues.push(t('{p}: shift-change count differs by {q} from the previous closing count',{p:dn(x.p),q:x.hd}))});
+  mv.forEach(m=>{if(m.confirmAt&&+m.confirmQty!==+m.qty)issues.push(t(m.type==='handover'?'{p}: chef sent {a}, counter received {b}':'{p}: counter returned {a}, chef confirmed {b}',{p:pn(m.pid),a:m.qty,b:m.confirmQty}))});
+  const lossU=rows.reduce((a,x)=>a+(x.diff<0?-x.diff:0),0),lossV=rows.reduce((a,x)=>a+(x.diff<0?-x.diff*(+x.p.price||0):0),0);
+  const status=!sh.closedAt?'open':!sh.sales?'awaiting sales':sh.review?'cleared':issues.length?'flagged':'balanced';
+  return {rows,issues,lossU,lossV,status};
+}
+
+function prodRows(k,list,def){return list.map(p=>`<div class="row"><div class="nm">${esc(dn(p))}<small>${p.uses?esc(t('uses one {x}',{x:pn(p.uses)}))+' · ':''}${esc(p.price||'')} Br</small></div><input type="number" min="0" inputmode="numeric" aria-label="${esc(dn(p))}" data-d="${k}|${esc(p.id)}" value="${esc(D(k,p.id,def?def(p):''))}"></div>`).join('')}
+function groups(k,list,def){const g={donut:'Donuts',savory:'Baked & savory'};return Object.keys(g).map(c=>{const l=list.filter(p=>(p.cat||'donut')===c);return l.length?`<h3 style="margin-top:14px">${t(g[c])}</h3>`+prodRows(k,l,def):''}).join('')}
+const reasonOpts=()=>['Waste','Overnight leftover'].map(r=>`<option value="${r}">${esc(t(r))}</option>`).join('');
+
+const V={};
+const money=n=>(Math.round((+n||0)*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' Br';
+const chans=()=>{const l=S.paychannels.filter(c=>c.active!==false).sort((a,b)=>(a.order||0)-(b.order||0));return l.length?l:[{id:'telebirr',name:'Telebirr'},{id:'cbe',name:'CBE'}]};
+function dcalc(d){
+  const e=d.expected||{},r=d.received||{},n=v=>+v||0;
+  const rows=chans().map(c=>{const ex=n(e[c.id]),rc=r[c.id];const diff=(rc==null||rc==='')?null:n(rc)-ex;return {c,ex,rc,diff}});
+  const tipsIn=rows.reduce((a,x)=>a+(x.diff>0?x.diff:0),0),tipsPaid=0;
+  const issues=[];
+  const entered=rows.filter(x=>x.diff!=null),net=entered.reduce((a,x)=>a+x.diff,0),allIn=rows.every(x=>x.diff!=null||x.ex===0);
+  const tipsNet=allIn?Math.max(0,net):tipsIn,expCash=n(e.cash)-tipsNet,notes=[];
+  rows.forEach(x=>{if(x.diff<-0.5)(allIn&&net>=-0.5?notes:issues).push(allIn&&net>=-0.5?t('{c}: {v} less than Odoo, but the total of all banks matches. Probably logged under the wrong payment method.',{c:x.c.name,v:money(-x.diff)}):t('{c}: {v} less than Odoo. Check for a missing or fake transfer.',{c:x.c.name,v:money(-x.diff)}))});
+  
+  if(allIn&&entered.length>1){const od=rows.reduce((a,x)=>a+x.ex,0);if(net>Math.max(BIGX,od*0.1))notes.push(t('{c}: {v} more than Odoo. Too much to be tips. Look for a transfer sent by mistake.',{c:t('All banks together: Odoo {a}, received {b}',{a:money(od),b:money(od+net)}),v:money(net)}))}
+  else rows.forEach(x=>{if(x.diff>Math.max(BIGX,x.ex*0.1))notes.push(t('{c}: {v} more than Odoo. Too much to be tips. Look for a transfer sent by mistake.',{c:x.c.name,v:money(x.diff)}))});
+  (d.unusual||[]).forEach(u=>{if(!u.outcome||u.outcome==='Still checking')issues.push(t('{c} {v} at {t}: still being checked',{c:(chans().find(c=>c.id===u.ch)||{}).name||'',v:money(u.amount),t:u.time||'?'}))});
+  const cashDiff=d.cashCounted==null?null:n(d.cashCounted)-n(e.cash);
+  if(cashDiff!=null&&Math.abs(cashDiff)>0.5)issues.push(t('Cash count differs by {v}',{v:money(cashDiff)}));
+  if(d.deposit){const dd=n(d.deposit.amount)-(n(d.cashCounted)-tipsNet);if(Math.abs(dd)>0.5)issues.push(t('Deposit differs from expected by {v}',{v:money(dd)}));if(!d.deposit.slipId)issues.push(t('No slip photo yet'))}
+  if(d.claude?.status==='done'&&(d.claude.items||[]).length)issues.push(t('Claude found problems')+': '+d.claude.items.length);
+  const odooTotal=n(e.cash)+rows.reduce((a,x)=>a+x.ex,0),status=d.confirmed?'confirmed':d.deposit?'deposited':d.cashCounted!=null?'counted':'started';
+  return {notes,rows,tipsIn:tipsNet,tipsPaid,expCash,cashDiff,issues,odooTotal,status,net,rcvTotal:entered.reduce((a,x)=>a+n(x.rc),0),odooDigital:rows.reduce((a,x)=>a+x.ex,0)};
+}
+const BIG=4840,lim=c=>+c.maxPay||BIG,BIGX=500,OUTS=['Still checking','Ours, customer paid','Tip','Returned to sender','Not ours, reported'];
+const dchip=c=>`<span class="chip ${c.issues.length&&c.status!=='confirmed'?'flagged':c.status==='confirmed'?'cleared':''}">${esc(t(c.status))}</span>`;
+const mi=(k,v,lock,extra='')=>`<input type="number" step="0.01" min="0" inputmode="decimal" style="width:140px" data-dv="${k}" value="${esc(v??'')}" ${lock?'disabled':''} ${extra}>`;
+V.cash=()=>{
+  const d=S.days.find(x=>x.id===S.day);
+  if(!d){const y=dayOf(Date.now()-864e5);
+    return `<div class="card"><h2>${t('Daily cash')}</h2><p class="note">${t('Pick the sales day the cashier is handing over.')}</p><div class="row"><input type="date" id="dd" value="${y}" aria-label="${t('Sales day')}"><button class="btn" data-a="dopen">${t('Open day')}</button></div></div><h3>${t('Days')}</h3>`+
+    (S.days.slice().sort((a,b)=>a.id<b.id?1:-1).map(x=>{const c=dcalc(x);return `<button class="shift" data-a="dsel" data-id="${esc(x.id)}"><span><b>${esc(x.id)}</b><br><span class="note">${t('Total')} ${money(c.odooTotal)}</span></span>${dchip(c)}${c.issues.length&&c.status!=='confirmed'?`<span class="loss">${c.issues.length} ${t('differences')}</span>`:''}</button>`}).join('')||`<p class="note">${t('No days yet.')}</p>`)}
+  const c=dcalc(d),lock=!!d.confirmed,adm=S.me.role==='admin';
+  return `<div class="card"><button class="btn alt" data-a="dback">${t('← Back')}</button><h2 style="margin-top:12px">${t('Daily cash')} · ${esc(d.id)}</h2><p class="note">${dchip(c)} · ${t('Total')} ${money(c.odooTotal)}</p>${c.issues.map(i=>`<div class="issue">${esc(i)}</div>`).join('')}</div>
+  <div class="card"><h3>${t('1. Odoo Sales Details')}</h3><p class="note">${t('Copy each payment total from the Odoo Sales Details report for this day.')}</p>
+   <div class="row"><div class="nm">${t('Cash')}</div>${mi('expected|cash',d.expected?.cash,lock)}</div>${chans().map(ch=>`<div class="row"><div class="nm">${esc(ch.name)}</div>${mi('expected|'+ch.id,d.expected?.[ch.id],lock)}</div>`).join('')}</div>
+  <div class="card"><h3>${t('2. Money actually received')}</h3><p class="note">${t('From the bank and Telebirr statements, enter what actually came in for this day.')}</p>
+   <div class="scroll"><table><tr><th></th><th>Odoo</th><th>${t('Received')}</th><th>${t('Extra (tip)')}</th></tr>${c.rows.map(x=>`<tr><td>${esc(x.c.name)}</td><td>${money(x.ex)}</td><td>${mi('received|'+x.c.id,x.rc,lock)}</td><td class="${x.diff<0?'neg':''}">${x.diff==null?'—':x.diff<0?t('Short')+' '+money(-x.diff):money(x.diff)}</td></tr>`).join('')}</table></div>
+   <p><b>${t('All banks together: Odoo {a}, received {b}',{a:money(c.odooDigital),b:money(c.rcvTotal)})}</b></p>
+   <h3 style="margin-top:16px">${t('Statements')}</h3><p class="note">${t('Upload the bank and Telebirr statements for this day (PDF, CSV or a photo). Claude checks them against Odoo when you ask.')}</p>
+   ${(d.statements||[]).map(f=>`<div class="row"><div class="nm">${esc(f.ch==='tips'?t('Tip sheet'):f.ch==='cashnote'?t('Cash note'):(chans().find(c=>c.id===f.ch)||{}).name||'')}<small>${esc(f.name)} · ${esc(sn(f.by))} · ${dfmt(f.at)}</small></div><a class="btn alt" href="#" data-blob="${esc(f.id)}" target="_blank" rel="noopener">${t('Open')}</a></div>`).join('')}
+   ${lock?'':`<div class="row"><select id="sc" aria-label="${t('Channel')}">${chans().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}<option value="tips">${t('Tip sheet')}</option><option value="cashnote">${t('Cash note')}</option></select><input type="file" id="sf" accept="application/pdf,text/csv,.csv,image/*" aria-label="${t('Statements')}"><button class="btn" data-a="supload">${t('Upload statement')}</button></div>`}
+   <h3 style="margin-top:16px">${t('Transfers to check')}</h3><p class="note">${esc(t('Look through the statements and add every transfer that came in before 7:00 or after 21:00, or that is bigger than the largest payment that channel has ever had: {big}. These are often sent by mistake.',{big:chans().map(c=>c.name+' '+money(lim(c))).join(' · ')}))}</p>
+   ${(d.unusual||[]).map((u,i)=>`<div class="row"><input type="time" aria-label="${t('Time')}" data-un="${i}|time" value="${esc(u.time||'')}" ${lock?'disabled':''}><select aria-label="${t('Channel')}" data-un="${i}|ch" ${lock?'disabled':''}>${chans().map(c=>`<option value="${esc(c.id)}" ${u.ch===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><input type="number" step="0.01" min="0" inputmode="decimal" style="width:120px" aria-label="${t('Amount')}" data-un="${i}|amount" value="${esc(u.amount??'')}" ${lock?'disabled':''}><input type="text" aria-label="${t('Who sent it / note')}" placeholder="${t('Who sent it / note')}" data-un="${i}|note" value="${esc(u.note||'')}" ${lock?'disabled':''} style="flex:1 1 140px"><select aria-label="${t('Outcome')}" data-un="${i}|outcome" ${lock?'disabled':''}>${OUTS.map(o=>`<option value="${o}" ${(u.outcome||'Still checking')===o?'selected':''}>${esc(t(o))}</option>`).join('')}</select>${lock?'':`<button class="btn alt" data-a="udel" data-id="${i}">${t('Remove')}</button>`}</div>`).join('')}
+   ${lock?'':`<button class="btn alt" data-a="uadd" style="margin-top:8px">${t('Add transfer')}</button>`}</div>
+  <div class="card"><h3>${t('3. Bank extra taken from cash')}</h3><p class="note">${t('All banks together received {v} more than Odoo (tips, or money from another day). That amount is taken out of the cash, so the cash to deposit is lower.',{v:money(c.tipsIn)})}</p>${c.notes.map(i=>`<div class="note">⚠ ${esc(i)}</div>`).join('')}</div>
+  <div class="card"><h3>${t('4. Cash count')}</h3><p class="note">${t('Count the cash and compare it with Odoo cash: {a}.',{a:money(d.expected?.cash)})}</p>
+   <div class="row"><div class="nm">${t('Counted cash')}</div><input type="number" step="0.01" min="0" inputmode="decimal" id="cc" style="width:140px" value="${esc(d.cashCounted??'')}" ${lock?'disabled':''}>${lock?'':`<button class="btn" data-a="csave">${t('Save count')}</button>`}</div>
+   ${d.countedBy?`<p class="note">${esc(t('Counted by {n}, {t}',{n:sn(d.countedBy),t:dfmt(d.countedAt)+' '+hm(d.countedAt)}))}</p>`:''}</div>
+  <div class="card"><h3>${t('5. Bank deposit')}</h3><p class="note">${t('Cash to deposit: Odoo cash {a} minus bank extra {b} = {c}. After depositing, enter the amount and attach a photo of the bank slip.',{a:money(d.expected?.cash),b:money(c.tipsIn),c:money(c.expCash)})}</p>
+   ${lock?'':`<div class="row"><input type="text" id="db" placeholder="${t('Bank')}" aria-label="${t('Bank')}" value="${esc(d.deposit?.bank||'')}" style="flex:1 1 120px"><input type="number" step="0.01" min="0" inputmode="decimal" id="da" placeholder="${t('Deposited amount')}" aria-label="${t('Deposited amount')}" value="${esc(d.deposit?.amount??'')}" style="width:150px"></div>
+   <div class="row"><label class="nm">${t('Slip photo')} <input type="file" id="df" accept="image/*,application/pdf"></label><button class="btn" data-a="dsave">${t('Save deposit')}</button></div>`}
+   ${d.deposit?`<p class="note">${esc(t('Deposited by {n}, {t}',{n:sn(d.deposit.by),t:dfmt(d.deposit.at)}))} · ${esc(d.deposit.bank||'')} · ${money(d.deposit.amount)}</p>${d.deposit.slipId?`<a href="#" data-blob="${esc(d.deposit.slipId)}" target="_blank" rel="noopener"><img data-blobimg="${esc(d.deposit.slipId)}" alt="${t('Slip photo')}" style="max-width:260px;border-radius:10px;border:1px solid var(--line)"></a>`:''}`:''}</div>
+  <div class="card"><h3>${t('6. Claude check')}</h3><p class="note">${t('When the statements, the tip sheet photo and the cash count are in, ask Claude to match every Odoo receipt to the money that actually came in. Claude lists any receipt with no matching payment, with the table or to-go and who served it.')}</p>
+   ${d.claude?.status==='requested'?`<p><b>${esc(t('Requested by {n}, {t}. Claude will post the result here.',{n:sn(d.claude.by),t:dfmt(d.claude.at)+' '+hm(d.claude.at)}))}</b></p>`:''}
+   ${d.claude?.status==='done'?`<p class="note">${esc(t('Checked by Claude, {t}',{t:dfmt(d.claude.doneAt)+' '+hm(d.claude.doneAt)}))}</p><p style="white-space:pre-wrap">${esc(d.claude.summary||'')}</p>
+     ${(d.claude.items||[]).length?`<div class="scroll"><table><tr><th>${t('Order')}</th><th>${t('Time')}</th><th>${t('Amount')}</th><th>${t('Channel')}</th><th>${t('Where')}</th><th>${t('Served by')}</th><th>${t('Problem')}</th></tr>${d.claude.items.map(x=>`<tr><td>${esc(x.order)}</td><td>${esc(x.time)}</td><td>${money(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.where)}</td><td>${esc(x.staff)}</td><td class="neg" style="white-space:normal">${esc(x.problem)}</td></tr>`).join('')}</table></div>`:`<p>${t('No problems found.')}</p>`}`:''}
+   ${lock||d.claude?.status==='requested'?'':`<button class="btn" data-a="askclaude">${t(d.claude?.status==='done'?'Ask again':'Ask Claude to check this day')}</button>`}</div>
+  <div class="card"><h3>${t('7. Owner check')}</h3>${d.confirmed?`<p>${esc(t('Confirmed by {n}, {t}',{n:sn(d.confirmed.by),t:dfmt(d.confirmed.at)}))}</p>${adm?`<button class="btn alt" data-a="dunconf">${t('Reopen')}</button>`:''}`:adm?`<button class="btn" data-a="dconf">${t('Confirm day')}</button>`:`<p class="note">${t('Waiting for Alazar or Mahlet to confirm.')}</p>`}</div>`;
+};
+
+V.login=()=>{
+  if(S.pick){const s=staff(S.pick);return `<div class="card" style="max-width:420px;margin:auto"><h2>${esc(s.name)}</h2><p class="note">${t(!s.needsPin?'Enter your PIN.':'First time: choose a 6-digit PIN you will remember.')}</p>
+  <form data-form="pin"><input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="6" aria-label="PIN" style="width:100%;font-size:24px;letter-spacing:.4em;text-align:center"><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1">${t(!s.needsPin?'Log in':'Set PIN')}</button><button type="button" class="btn alt" data-a="unpick">${t('Back')}</button></div></form></div>`}
+  if(!S.staff.length)return `<div class="card"><h2>No staff yet</h2><p class="note">The staff list is empty. Ask Claude to load the starter staff.</p></div>`;
+  return `<h2>Who is working? · ማን ነው የሚሰራው?</h2><p class="note">Tap your name. · ስምዎን ይንኩ።</p>`+Object.keys(ROLES).map(r=>{const l=S.staff.filter(s=>s.role===r&&s.active!==false);return l.length?`<h3 style="margin-top:18px">${ROLES[r]} · ${AM[ROLES[r]]}</h3><div class="grid">${l.map(s=>`<button data-a="pick" data-id="${esc(s.id)}">${esc(s.name)}<small>${s.note?esc(s.note)+' · ':''}${!s.needsPin?(s.lang==='am'?AM['PIN set']:'PIN set'):(s.lang==='am'?AM['New: set PIN']:'New: set PIN')}</small></button>`).join('')}</div>`:''}).join('');
+};
+V.send=()=>{
+  const mine=S.moves.filter(m=>m.type==='handover'&&!m.confirmAt);
+  return `<div class="card"><h2>${t('Send to counter')}</h2><p class="note">${t('Enter how many of each item you are handing over now. The counter confirms each line.')}</p>${groups('send',stocked().filter(p=>S.me.role==='admin'||p.source!=='supplier'))}
+  <div style="margin-top:14px"><button class="btn" data-a="send">${t('Send to counter')}</button></div></div>
+  <div class="card"><h3>${t('Waiting for the counter to confirm')}</h3>${mine.length?mine.map(m=>`<div class="row"><div class="nm">${esc(pn(m.pid))}<small>${esc(t('{q} sent at {t} by {n}',{q:m.qty,t:hm(m.at),n:sn(m.by)}))}</small></div>${m.by===S.me.id||S.me.role==='admin'?`<button class="btn alt" data-a="cancel" data-id="${esc(m.id)}">${t('Cancel')}</button>`:''}</div>`).join(''):`<p class="note">${t('Nothing waiting.')}</p>`}</div>`;
+};
+V.returns=()=>{
+  const l=S.moves.filter(m=>m.type==='return'&&!m.confirmAt);
+  return `<div class="card"><h2>${t('Returns to confirm')}</h2><p class="note">${t('Count what the counter brings back. Change the number if it is different, then confirm.')}</p>${l.length?l.map(m=>`<div class="row"><div class="nm">${esc(pn(m.pid))}<small>${esc(t('{r} · {q} from {n} at {t}',{r:t(m.reason),q:m.qty,n:sn(m.by),t:hm(m.at)}))}</small></div><input type="number" min="0" inputmode="numeric" aria-label="${t('Qty')}" data-d="ret|${esc(m.id)}" value="${esc(D('ret',m.id,m.qty))}"><button class="btn" data-a="cret" data-id="${esc(m.id)}">${t('Confirm')}</button></div>`).join(''):`<p class="note">${t('No returns waiting.')}</p>`}</div>`;
+};
+V.log=()=>{
+  const d=dayOf(Date.now()),l=S.moves.filter(m=>dayOf(m.at)===d&&m.type!=='comp');
+  return `<div class="card"><h2>${t('Today')}</h2><div class="scroll"><table><tr><th>${t('Item')}</th><th>${t('Type')}</th><th>${t('Sent')}</th><th>${t('Confirm')}</th><th>${t('Time')}</th></tr>${l.map(m=>`<tr><td>${esc(pn(m.pid))}</td><td>${m.type==='handover'?t('To counter'):t('Return')+' · '+esc(t(m.reason))}</td><td>${esc(m.qty)}</td><td class="${m.confirmAt&&+m.confirmQty!==+m.qty?'neg':''}">${m.confirmAt?esc(m.confirmQty):t('waiting')}</td><td>${hm(m.at)}</td></tr>`).join('')||`<tr><td colspan="5">${t('Nothing yet today.')}</td></tr>`}</table></div></div>`;
+};
+V.shift=()=>{
+  const sh=openShift();
+  if(!sh){const last=S.shifts.filter(s=>s.closedAt).sort((a,b)=>b.closedAt-a.closedAt)[0];
+    return `<div class="card"><h2>${t('Start your shift')}</h2><p class="note">${esc(last?t('Count the display and boxes together with {n}. Their closing count is filled in. Change any number that is different.',{n:sn(last.staffId)}):t('Count everything on the display and in the boxes.'))}</p>${groups('open',stocked(),p=>last?.closing?.[p.id]??'')}<div style="margin-top:14px"><button class="btn" data-a="start">${t('Start shift')}</button></div></div>`}
+  if(sh.staffId!==S.me.id&&S.me.role!=='admin')return `<div class="card"><h2>${esc(t('{n} has the counter',{n:sn(sh.staffId)}))}</h2><p class="note">${t('Their shift started at {t}. When they close it with a count, you can start yours.',{t:hm(sh.openedAt)})}</p></div>`;
+  const inc=S.moves.filter(m=>m.type==='handover'&&!m.confirmAt),c=calc(sh),arm=S.arm==='close';
+  return `<div class="card"><h2>${t('From the chef')}</h2><p class="note">${t('Count each delivery. Change the number if you got a different amount, then confirm.')}</p>${inc.length?inc.map(m=>`<div class="row"><div class="nm">${esc(pn(m.pid))}<small>${esc(t('chef sent {q} at {t}',{q:m.qty,t:hm(m.at)}))}</small></div><input type="number" min="0" inputmode="numeric" aria-label="${t('Qty')}" data-d="rcv|${esc(m.id)}" value="${esc(D('rcv',m.id,m.qty))}"><button class="btn" data-a="rcv" data-id="${esc(m.id)}">${t('Confirm')}</button></div>`).join(''):`<p class="note">${t('Nothing waiting.')}</p>`}</div>
+  <div class="card"><h2>${t('Return to the chef')}</h2><p class="note">${t('Waste, and at the end of the day everything left over. The chef confirms the count.')}</p>
+  <div class="row"><select id="rp" aria-label="${t('Item')}">${stocked().map(p=>`<option value="${esc(p.id)}">${esc(dn(p))}</option>`).join('')}</select><input type="number" min="1" inputmode="numeric" id="rq" aria-label="${t('Qty')}" placeholder="${t('Qty')}"><select id="rr" aria-label="${t('Type')}">${reasonOpts()}</select><button class="btn" data-a="ret">${t('Send back')}</button></div></div>
+  <div class="card"><h2>${t('This shift so far')}</h2><p class="note">${esc(t('Started {t} by {n}.',{t:hm(sh.openedAt),n:sn(sh.staffId)}))}</p><div class="scroll"><table><tr><th>${t('Item')}</th><th>${t('Opening')}</th><th>${t('From chef')}</th><th>${t('Free')}</th><th>${t('Returned')}</th></tr>${c.rows.map(x=>`<tr><td>${esc(dn(x.p))}</td><td>${x.o}</td><td>${x.r}</td><td>${x.fr}</td><td>${x.ret}</td></tr>`).join('')||`<tr><td colspan="5">${t('Nothing yet.')}</td></tr>`}</table></div></div>
+  <div class="card"><h2>${t('Close shift')}</h2><p class="note">${t('Count what is left on the display and in the boxes, with the next person if someone takes over. At the end of the day, return leftovers to the chef first, so the count is zero.')}</p>${groups('close',stocked())}<div style="margin-top:14px"><button class="btn ${arm?'warn':''}" data-a="close">${t(arm?'Tap again to close the shift':'Close shift')}</button></div></div>`;
+};
+V.sales=()=>{
+  const l=S.shifts.filter(s=>s.closedAt&&Date.now()-s.closedAt<14*864e5).sort((a,b)=>b.openedAt-a.openedAt),sh=l.find(s=>s.id===S.salesSel);
+  if(sh)return `<div class="card"><button class="btn alt" data-a="sback">${t('← Back')}</button><h2 style="margin-top:12px">${esc(t("Sales for {n}'s shift",{n:sn(sh.staffId)}))}</h2><p class="note">${t('{d}, {a}–{b}. In Odoo POS, filter orders to these times and enter how many of each item were sold.',{d:dfmt(sh.openedAt),a:hm(sh.openedAt),b:hm(sh.closedAt)})}</p>${groups('sale',prods(),p=>sh.sales?.[p.id]??'')}<div style="margin-top:14px"><button class="btn" data-a="ssave" data-id="${esc(sh.id)}">${t('Save sales')}</button></div></div>`;
+  return `<div class="card"><h2>${t('Enter sales from Odoo')}</h2><p class="note">${t('Closed shifts from the last 14 days. In the final website this comes from Odoo automatically.')}</p>${l.map(s=>`<div class="row"><div class="nm">${dfmt(s.openedAt)} · ${esc(sn(s.staffId))}<small>${hm(s.openedAt)}–${hm(s.closedAt)}${s.sales?' · '+esc(t('entered by {n}',{n:sn(s.salesBy)})):''}</small></div><button class="btn ${s.sales?'alt':''}" data-a="spick" data-id="${esc(s.id)}">${t(s.sales?'Edit':'Enter sales')}</button></div>`).join('')||`<p class="note">${t('No closed shifts yet.')}</p>`}</div>`;
+};
+V.free=()=>{
+  const l=S.moves.filter(m=>m.type==='comp').slice(0,20),sh=openShift();
+  return `<div class="card"><h2>Free items</h2><p class="note">Approve free items for customers here, and also ring them in Odoo as a 100% discount. They are taken off the open shift.</p>${sh?`<div class="row"><select id="fp" aria-label="Item">${stocked().map(p=>`<option value="${esc(p.id)}">${esc(dn(p))}</option>`).join('')}</select><input type="number" min="1" inputmode="numeric" id="fq" placeholder="Qty" aria-label="Quantity"><input type="text" id="fn" placeholder="Who / why" aria-label="Note" style="flex:1 1 160px"><button class="btn" data-a="free">Approve</button></div>`:'<p class="note">No shift is open right now.</p>'}</div>
+  <div class="card"><h3>Recent</h3>${l.map(m=>`<div class="row"><div class="nm">${esc(m.qty)} × ${esc(pn(m.pid))}<small>${dfmt(m.at)} ${hm(m.at)} · approved by ${esc(sn(m.by))}${m.note?' · '+esc(m.note):''}</small></div></div>`).join('')||'<p class="note">None yet.</p>'}</div>`;
+};
+V.overview=()=>{
+  const sh=S.shifts.find(s=>s.id===S.sel);
+  if(sh){const c=calc(sh);return `<div class="card"><button class="btn alt" data-a="oback">${t('← Back')}</button><h2 style="margin-top:12px">${dfmt(sh.openedAt)} · ${esc(sn(sh.staffId))}</h2><p class="note">${hm(sh.openedAt)}–${hm(sh.closedAt)} · ${chip(c.status)}${sh.sales?' · '+esc(t('sales by {n}',{n:sn(sh.salesBy)})):''}</p>
+   <div class="scroll"><table><tr><th>${t('Item')}</th><th>${t('Opening')}</th><th>${t('From chef')}</th><th>${t('Sold')}</th><th>${t('Free')}</th><th>${t('Returned')}</th><th>${t('Expected')}</th><th>${t('Counted')}</th><th>${t('Diff')}</th></tr>${c.rows.map(x=>`<tr><td>${esc(dn(x.p))}</td><td>${x.o}</td><td>${x.r}</td><td>${x.sold??'—'}</td><td>${x.fr}</td><td>${x.ret}</td><td>${x.exp??'—'}</td><td>${x.c??'—'}</td><td class="${x.diff?'neg':''}">${x.diff==null?'—':x.diff>0?'+'+x.diff:x.diff}</td></tr>`).join('')}</table></div>
+   ${c.issues.length?`<h3 style="margin-top:16px">${t('What needs checking')}</h3>${c.issues.map(i=>`<div class="issue">${esc(i)}</div>`).join('')}`:''}
+   ${c.lossU?`<p><b>${t('Missing: {u} items · {v}',{u:c.lossU,v:birr(c.lossV)})}</b></p>`:''}</div>
+   ${sh.review?`<div class="card"><h3>${esc(t('Cleared: {s}',{s:t(sh.review.status)}))}</h3><p>${esc(sh.review.note)}</p><p class="note">${esc(t('By {n}, {d}',{n:sn(sh.review.by),d:dfmt(sh.review.at)}))}</p><button class="btn alt" data-a="unclear" data-id="${esc(sh.id)}">${t('Reopen')}</button></div>`:(c.status==='flagged'?`<div class="card"><h3>${t('Clear this flag')}</h3><p class="note">${t('Write what you found: where the items went, or that it is a loss.')}</p><select id="rs" aria-label="Outcome">${['Explained','Loss','Counting mistake'].map(o=>`<option value="${o}">${esc(t(o))}</option>`).join('')}</select><textarea id="rn" rows="3" style="width:100%;margin:10px 0" aria-label="Note">${esc(D('rev',sh.id))}</textarea><button class="btn" data-a="clear" data-id="${esc(sh.id)}">${t('Clear flag')}</button></div>`:'')}`}
+  const l=S.shifts.slice().sort((a,b)=>b.openedAt-a.openedAt);
+  return `<h2>${t('Shifts')}</h2><p class="note">${t('Newest first. A shift is checked once it is closed and its Odoo sales are entered.')}</p>`+(l.map(s=>{const c=calc(s);return `<button class="shift" data-a="open" data-id="${esc(s.id)}"><span><b>${dfmt(s.openedAt)} · ${esc(sn(s.staffId))}</b><br><span class="note">${hm(s.openedAt)}–${hm(s.closedAt)}</span></span>${chip(c.status)}${c.lossU&&!s.review?`<span class="loss">${t('{u} missing · {v}',{u:c.lossU,v:birr(c.lossV)})}</span>`:''}</button>`}).join('')||`<div class="card"><p class="note">${t('No shifts yet. The first one starts when a counter staff member logs in and counts the display.')}</p></div>`);
+};
+V.week=()=>{
+  const l=S.shifts.filter(s=>Date.now()-s.openedAt<7*864e5).map(s=>({s,c:calc(s)})),by={};
+  let u=0,v=0;l.forEach(({s,c})=>{u+=c.lossU;v+=c.lossV;const b=by[s.staffId]||={u:0,v:0,n:0};b.u+=c.lossU;b.v+=c.lossV;b.n++});
+  const cnt=k=>l.filter(x=>x.c.status===k).length;
+  S.weekTxt=`Made Donut Bet, counter report, last 7 days\nShifts: ${l.length} (balanced ${cnt('balanced')}, flagged ${cnt('flagged')}, cleared ${cnt('cleared')}, awaiting sales ${cnt('awaiting sales')})\nMissing: ${u} items, ${birr(v)}\n`+Object.entries(by).map(([id,b])=>`${sn(id)}: ${b.n} shifts, ${b.u} missing (${birr(b.v)})`).join('\n');
+  return `<h2>${t('Last 7 days')}</h2><div class="stats"><div class="card"><div class="big ${u?'neg':''}">${u}</div>${t('items missing')}</div><div class="card"><div class="big ${v?'neg':''}">${birr(v)}</div>${t('value missing')}</div><div class="card"><div class="big">${cnt('flagged')}</div>${t('flags still open')}</div><div class="card"><div class="big">${l.length}</div>${t('shifts')}</div></div>
+  <div class="card"><h3>${t('By counter staff')}</h3><div class="scroll"><table><tr><th>${t('Name')}</th><th>${t('Shifts')}</th><th>${t('Missing')}</th><th>${t('Value')}</th></tr>${Object.entries(by).map(([id,b])=>`<tr><td>${esc(sn(id))}</td><td>${b.n}</td><td class="${b.u?'neg':''}">${b.u}</td><td>${birr(b.v)}</td></tr>`).join('')||`<tr><td colspan="4">${t('No shifts this week.')}</td></tr>`}</table></div>
+  <div style="margin-top:14px"><button class="btn alt" data-a="copy">${t('Copy report text')}</button></div></div>`;
+};
+V.setup=()=>`<div class="card"><h2>Staff</h2><p class="note">Language sets the screens each person sees after logging in. The weekly report text stays in English.</p>${S.staff.map(s=>`<div class="row"><input type="text" value="${esc(s.name)}" data-f="staff|${esc(s.id)}|name" aria-label="Name" style="flex:1 1 140px"><select data-f="staff|${esc(s.id)}|role" aria-label="Role">${Object.keys(ROLES).map(r=>`<option value="${r}" ${s.role===r?'selected':''}>${ROLES[r]}</option>`).join('')}</select><select data-f="staff|${esc(s.id)}|lang" aria-label="Language"><option value="en" ${s.lang!=='am'?'selected':''}>English</option><option value="am" ${s.lang==='am'?'selected':''}>አማርኛ</option></select><label><input type="checkbox" data-f="staff|${esc(s.id)}|active" ${s.active!==false?'checked':''}> Active</label><button class="btn alt" data-a="rpin" data-id="${esc(s.id)}">Reset PIN</button></div>`).join('')}<button class="btn" data-a="addstaff" style="margin-top:10px">Add staff</button></div>
+<div class="card"><h2>Payment channels</h2><p class="note">The non-cash payment methods in Odoo's Sales Details report, used in Daily cash.</p>${S.paychannels.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(c=>`<div class="row"><input type="text" value="${esc(c.name)}" data-f="paychannels|${esc(c.id)}|name" aria-label="Channel name" style="flex:1 1 160px"><label>Largest past payment <input type="number" value="${esc(c.maxPay??'')}" data-f="paychannels|${esc(c.id)}|maxPay" aria-label="Largest past payment"></label></div>`).join('')}<button class="btn" data-a="addchan" style="margin-top:10px">Add channel</button></div>
+<div class="card"><h2>Menu items</h2><p class="note">Price in birr. Untick items you no longer sell. Items from an outside supplier, like cinnamon rolls, are sent to the counter by Alazar or Mahlet under Send to counter. "Uses" means a sale takes one of another item from the counter, like build-your-own on a plain donut.</p>${S.products.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(p=>`<div class="row"><input type="text" value="${esc(p.name)}" data-f="products|${esc(p.id)}|name" aria-label="Name" style="flex:1 1 160px"><input type="text" value="${esc(p.am||'')}" data-f="products|${esc(p.id)}|am" aria-label="Amharic name" placeholder="Amharic name" style="flex:1 1 140px"><input type="number" value="${esc(p.price)}" data-f="products|${esc(p.id)}|price" aria-label="Price"><select data-f="products|${esc(p.id)}|cat" aria-label="Group"><option value="donut" ${p.cat!=='savory'?'selected':''}>Donut</option><option value="savory" ${p.cat==='savory'?'selected':''}>Baked & savory</option></select><label><input type="checkbox" data-f="products|${esc(p.id)}|active" ${p.active!==false?'checked':''}> On sale</label></div>`).join('')}<button class="btn" data-a="addprod" style="margin-top:10px">Add item</button></div>`;
+
+function draw(){
+  document.documentElement.lang=isAm()?'am':'en';
+  if(!S.me){nav.hidden=true;who.innerHTML='';app.innerHTML=V.login();return}
+  const tabs=TABS[S.me.role]||[];if(!tabs.some(x=>x[0]===S.tab))S.tab=tabs[0]?.[0];
+  nav.hidden=tabs.length<2;nav.innerHTML=tabs.map(([k,l])=>`<button class="${k===S.tab?'on':''}" data-t="${k}">${t(l)}</button>`).join('');
+  who.innerHTML=`${esc(S.me.name)}<br><button data-out>${t('Log out')}</button>`;
+  app.innerHTML=(V[S.tab]||V.login)();
+  hydrate();
+}
+function render(){const a=document.activeElement;if(app.contains(a)&&a.matches('input,select,textarea')){pend=true;return}pend=false;draw()}
+app.addEventListener('focusout',()=>setTimeout(()=>{if(pend)render()},60));
+app.addEventListener('input',e=>{const d=e.target.dataset.d;if(d){const[k,id]=d.split('|');(S.draft[k]||={})[id]=e.target.value}if(e.target.id==='rn'&&S.sel)(S.draft.rev||={})[S.sel]=e.target.value});
+app.addEventListener('change',e=>{const dv=e.target.dataset.dv,tp=e.target.dataset.tp,d=S.days.find(x=>x.id===S.day);
+  if(dv&&d){const[k,id]=dv.split('|');const o={...(d[k]||{})};o[id]=e.target.value===''?null:+e.target.value;upd('days/'+d.id,{[k]:o});return}
+  const un=e.target.dataset.un;if(un&&d){const[i,k]=un.split('|');const l=(d.unusual||[]).map(x=>({...x}));if(l[+i]){l[+i][k]=k==='amount'?(+e.target.value||0):e.target.value.slice(0,120);upd('days/'+d.id,{unusual:l})}return}
+  if(tp&&d){const[i,k]=tp.split('|');const l=(d.tips||[]).map(x=>({...x}));if(l[+i]){l[+i][k]=k==='amount'?(+e.target.value||0):e.target.value.slice(0,80);upd('days/'+d.id,{tips:l})}return}
+  const f=e.target.dataset.f;if(!f)return;const[c,id,k]=f.split('|');let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(k==='price'||k==='maxPay')v=+v||0;upd(c+'/'+id,{[k]:v})});
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.tab=b.dataset.t;S.sel=null;S.salesSel=null;S.arm=null;draw()}});
+who.addEventListener('click',async e=>{if(e.target.closest('[data-out]')){await SB.auth.signOut();location.reload()}});
+app.addEventListener('submit',async e=>{e.preventDefault();const s=staff(S.pick),pin=document.getElementById('pin').value.trim();
+  if(!/^\d{6}$/.test(pin))return err('Use 6 digits.');const btn=e.target.querySelector('.btn');btn.disabled=true;
+  try{if(s.needsPin){const r=await fn('firstpin',{staffId:s.id,pin});if(r.error)throw new Error(r.error)}
+    const {error}=await SB.auth.signInWithPassword({email:s.email,password:pin});if(error){btn.disabled=false;return err('Wrong PIN.')}
+    S.pick=null;await startApp()}catch(x){btn.disabled=false;err(String(x.message||x))}});
+const total=k=>Object.values(S.draft[k]||{}).some(v=>+v>0);
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,me=S.me?.id,now=Date.now();
+  if(a!=='close')S.arm=null;
+  switch(a){
+  case 'pick':S.pick=id;draw();document.getElementById('pin')?.focus();break;
+  case 'unpick':S.pick=null;draw();break;
+  case 'send':{if(!total('send'))return err('Enter at least one quantity.');for(const p of stocked()){const q=num('send',p.id);if(q)await put('moves/'+uid(),{type:'handover',pid:p.id,qty:q,by:me,at:now,shiftId:null})}S.draft.send={};draw();break}
+  case 'cancel':db.doc('moves/'+id).delete().catch(()=>err('Could not save. Check your connection.'));break;
+  case 'rcv':{const sh=openShift();if(!sh)return err('Start a shift first.');await upd('moves/'+id,{confirmQty:num('rcv',id,S.moves.find(m=>m.id===id)?.qty),confirmBy:me,confirmAt:now,shiftId:sh.id});break}
+  case 'ret':{const sh=openShift(),q=parseInt(document.getElementById('rq').value,10);if(!sh)return err('Start a shift first.');if(!(q>0))return err('Enter a quantity.');
+    await put('moves/'+uid(),{type:'return',pid:document.getElementById('rp').value,qty:q,reason:document.getElementById('rr').value,by:me,at:now,shiftId:sh.id});break}
+  case 'cret':await upd('moves/'+id,{confirmQty:num('ret',id,S.moves.find(m=>m.id===id)?.qty),confirmBy:me,confirmAt:now});break;
+  case 'start':{if(openShift())return err('A shift is already open.');const last=S.shifts.filter(s=>s.closedAt).sort((x,y)=>y.closedAt-x.closedAt)[0],o={};
+    stocked().forEach(p=>o[p.id]=num('open',p.id,last?.closing?.[p.id]??''));
+    await put('shifts/s'+uid(),{staffId:me,openedAt:now,date:dayOf(now),opening:o,prevClosing:last?.closing||null,prevShiftId:last?.id||null,closedAt:null});S.draft.open={};break}
+  case 'close':{if(S.arm!=='close'){S.arm='close';draw();return}S.arm=null;const sh=openShift(),c={};stocked().forEach(p=>c[p.id]=num('close',p.id));
+    await upd('shifts/'+sh.id,{closing:c,closedAt:now,closedBy:me});S.draft.close={};break}
+  case 'spick':S.salesSel=id;S.draft.sale={};draw();break;
+  case 'sback':S.salesSel=null;draw();break;
+  case 'ssave':{const sh=S.shifts.find(s=>s.id===id),o={};prods().forEach(p=>o[p.id]=num('sale',p.id,sh.sales?.[p.id]??''));await upd('shifts/'+id,{sales:o,salesBy:me,salesAt:now});S.salesSel=null;S.draft.sale={};draw();break}
+  case 'free':{const sh=openShift(),q=parseInt(document.getElementById('fq').value,10);if(!sh)return err('No shift is open.');if(!(q>0))return err('Enter a quantity.');
+    await put('moves/'+uid(),{type:'comp',pid:document.getElementById('fp').value,qty:q,note:document.getElementById('fn').value.slice(0,200),by:me,at:now,shiftId:sh.id});break}
+  case 'open':S.sel=id;draw();scrollTo(0,0);break;
+  case 'oback':S.sel=null;draw();break;
+  case 'clear':{const n=document.getElementById('rn').value.trim();if(!n)return err('Write a short note first.');await upd('shifts/'+id,{review:{status:document.getElementById('rs').value,note:n.slice(0,1000),by:me,at:now}});break}
+  case 'unclear':await upd('shifts/'+id,{review:null});break;
+  case 'copy':navigator.clipboard.writeText(S.weekTxt||'').then(()=>{b.textContent=t('Copied')},()=>err('Copy was blocked. Select the text instead.'));break;
+  case 'rpin':{const r=await fn('resetpin',{staffId:id});b.textContent=r.error?r.error:'PIN cleared';break}
+  case 'addstaff':{const r=await fn('create',{name:'New staff',role:'counter',lang:'am'});if(r.error)err(r.error);break}
+  case 'dopen':{const v=document.getElementById('dd').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;if(!S.days.some(x=>x.id===v))await put('days/'+v,{date:v,createdBy:me,createdAt:now,expected:{},received:{},tips:[],unusual:[],cashCounted:null,deposit:null,confirmed:null});S.day=v;draw();break}
+  case 'dsel':S.day=id;draw();scrollTo(0,0);break;
+  case 'dback':S.day=null;draw();break;
+  case 'tadd':{const d=S.days.find(x=>x.id===S.day);await upd('days/'+d.id,{tips:[...(d.tips||[]),{name:'',amount:0}]});break}
+  case 'tdel':{const d=S.days.find(x=>x.id===S.day);await upd('days/'+d.id,{tips:(d.tips||[]).filter((x,i)=>i!==+id)});break}
+  case 'supload':{const d=S.days.find(x=>x.id===S.day),f=document.getElementById('sf').files[0];if(!f)return err('Choose a file first.');b.textContent=t('Uploading…');
+    try{const r=await upload(f);await upd('days/'+d.id,{statements:[...(d.statements||[]),{ch:document.getElementById('sc').value,id:r.id,name:f.name.slice(0,80),by:me,at:now}]})}catch(x){b.textContent=t('Upload statement');return err('Could not upload the photo.')}break}
+  case 'askclaude':await upd('days/'+S.day,{claude:{status:'requested',by:me,at:now}});break;
+  case 'uadd':{const d=S.days.find(x=>x.id===S.day);await upd('days/'+d.id,{unusual:[...(d.unusual||[]),{time:'',ch:chans()[0].id,amount:0,note:'',outcome:'Still checking'}]});break}
+  case 'udel':{const d=S.days.find(x=>x.id===S.day);await upd('days/'+d.id,{unusual:(d.unusual||[]).filter((x,i)=>i!==+id)});break}
+  case 'csave':{const v=document.getElementById('cc').value;if(v==='')return err('Enter the counted amount.');await upd('days/'+S.day,{cashCounted:+v,countedBy:me,countedAt:now});break}
+  case 'dsave':{const d=S.days.find(x=>x.id===S.day),a=document.getElementById('da').value,f=document.getElementById('df').files[0];if(a==='')return err('Enter the deposited amount.');
+    let slipId=d.deposit?.slipId||null;if(f){b.textContent=t('Uploading…');try{const r=await upload(f);slipId=r.id}catch(x){b.textContent=t('Save deposit');return err('Could not upload the photo.')}}
+    await upd('days/'+d.id,{deposit:{bank:document.getElementById('db').value.slice(0,60),amount:+a,slipId,by:me,at:now}});break}
+  case 'dconf':await upd('days/'+S.day,{confirmed:{by:me,at:now}});break;
+  case 'dunconf':await upd('days/'+S.day,{confirmed:null});break;
+  case 'addchan':await put('paychannels/c'+uid(),{name:'New channel',order:S.paychannels.length+1});break;
+  case 'addprod':await put('products/p'+uid(),{name:'New item',price:0,cat:'donut',active:true,order:S.products.length+1});break;
+  }
+});
+const BLOB={};
+async function hydrate(){for(const el of app.querySelectorAll('[data-blob],[data-blobimg]')){const id=el.dataset.blob||el.dataset.blobimg;let u=BLOB[id];
+  if(!u||u.exp<Date.now()){const {data}=await SB.storage.from('files').createSignedUrl(id,3600);if(!data)continue;u=BLOB[id]={url:data.signedUrl,exp:Date.now()+3e6}}
+  if(el.dataset.blob)el.href=u.url;else el.src=u.url}}
+async function upload(f){const path=(S.day||'misc')+'/'+uid()+'-'+f.name.replace(/[^\w.\-]/g,'_').slice(-60);
+  const {error}=await SB.storage.from('files').upload(path,f,{contentType:f.type||undefined});if(error)throw error;return {id:path}}
+async function fn(action,body){const {data:{session}}=await SB.auth.getSession();
+  const r=await fetch(SB_URL+'/functions/v1/staff-admin',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session?.access_token||SB_KEY)},body:JSON.stringify({action,...body})});
+  try{return await r.json()}catch(x){return {error:'Server error'}}}
+const MAPS={},EMIT={};
+db={collection:name=>{const q={orderBy:()=>q,limit:()=>q,onSnapshot(cb,ecb){const map=MAPS[name]=MAPS[name]||new Map();
+    EMIT[name]=()=>cb({docs:[...map.entries()].map(([id,data])=>({id,data:()=>data}))});
+    SB.from('docs').select('id,data').eq('collection',name).then(({data,error})=>{if(error){ecb&&ecb(error);return}map.clear();data.forEach(r=>map.set(r.id,r.data));EMIT[name]()})}};return q},
+  doc:path=>{const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1),bump=f=>{const m=MAPS[c];if(m){f(m);EMIT[c]&&EMIT[c]()}};
+    return {set:async o=>{const {error}=await SB.from('docs').upsert({collection:c,id,data:o});if(error)throw error;bump(m=>m.set(id,o))},
+      update:async p=>{const {error}=await SB.rpc('doc_merge',{c,i:id,patch:p});if(error)throw error;bump(m=>m.set(id,{...(m.get(id)||{}),...p}))},
+      delete:async()=>{const {error}=await SB.from('docs').delete().eq('collection',c).eq('id',id);if(error)throw error;bump(m=>m.delete(id))}}}};
+let started=false;
+async function startApp(){if(started)return;started=true;
+  const {data:{session}}=await SB.auth.getSession();S.me=staff(session?.user?.id)||null;if(!S.me){started=false;draw();return}
+  SB.channel('docs-all').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.eventType==='DELETE'?p.old:p.new;const m=MAPS[r.collection];if(!m)return;
+    if(p.eventType==='DELETE')m.delete(r.id);else m.set(r.id,r.data);if(r.collection==='staff'&&S.me)S.me=staff(S.me.id)||S.me;EMIT[r.collection]&&EMIT[r.collection]()}).subscribe();
+  const sub=(k,q)=>q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));S.got[k]=1;if(k==='staff'&&S.me)S.me=staff(S.me.id)||S.me;render()},()=>err('Could not save. Check your connection.'));
+  sub('staff',db.collection('staff'));sub('products',db.collection('products'));sub('shifts',db.collection('shifts'));sub('moves',db.collection('moves'));
+  sub('days',db.collection('days'));sub('paychannels',db.collection('paychannels'));}
+let idle;const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(async()=>{if(S.me){await SB.auth.signOut();location.reload()}},20*60*1000)};
+['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));resetIdle();
+(async()=>{
+  const {data,error}=await SB.from('docs').select('id,data').eq('collection','staff');
+  if(error){app.innerHTML='<div class="card"><h2>Cannot connect</h2><p class="note">Check the internet connection and reload the page.</p></div>';return}
+  S.staff=data.map(r=>({...r.data,id:r.id}));
+  const {data:{session}}=await SB.auth.getSession();
+  if(session)await startApp();else draw();
+})();
+
+}
+
+</script>
+</body></html>
