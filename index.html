@@ -18,6 +18,38 @@ h2{font-size:26px}h3{font-size:19px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- polish: softer cards, buttons, donut accents ---- */
+body{background:#fbf7f3}
+@media (prefers-color-scheme:dark){body{background:var(--bg)}}
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.top{box-shadow:0 2px 10px rgba(60,35,15,.18);position:sticky;top:0;z-index:5}
+.top b{font-size:22px;letter-spacing:.08em}
+nav{background:var(--bg);position:sticky;top:68px;z-index:4;border-bottom:1px solid var(--line)}
+nav button{transition:background .15s,color .15s}
+nav button:not(.on):hover{background:var(--card);color:var(--ink)}
+.card{border-radius:18px;border-color:transparent;box-shadow:0 1px 2px rgba(60,35,15,.06),0 6px 20px rgba(60,35,15,.07);padding:22px}
+.btn{border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.alt{box-shadow:none}
+.grid button{border-radius:16px;border-color:transparent;background:var(--bg);box-shadow:0 1px 2px rgba(60,35,15,.06),0 4px 14px rgba(60,35,15,.08);display:flex;align-items:center;gap:12px;transition:transform .1s,box-shadow .15s}
+.grid button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,35,15,.14)}
+.grid .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font:600 19px/1 "Josefin Sans",sans-serif}
+.grid .tx{min-width:0}
+.welcome{position:relative;overflow:hidden;text-align:center;background:var(--br);color:#fff;border-radius:22px;padding:28px 20px 24px;margin-bottom:22px}
+.welcome h2{color:#fff;margin:10px 0 4px;font-size:28px}.welcome p{margin:0;opacity:.9}
+.welcome .hero{height:110px;margin:0 auto;border-radius:6px}
+.welcome .dn{position:absolute;opacity:.95}
+.welcome .d1{width:110px;left:-26px;top:-20px;transform:rotate(-18deg)}
+.welcome .d2{width:84px;right:-14px;bottom:-18px;transform:rotate(22deg)}
+.welcome .d3{width:46px;right:18%;top:12px;transform:rotate(8deg);opacity:.85}
+.role{display:flex;align-items:center;gap:10px;margin:24px 0 10px;color:var(--acc);font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.role:after{content:"";flex:1;height:1px;background:var(--line)}
+.holiday{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff6e6,#fdebd9);color:#5a3a20;border:1px solid #f0d9b8;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-weight:700}
+.holiday svg{width:40px;flex:none}.holiday small{display:block;font-weight:400;opacity:.8}
+@media (prefers-color-scheme:dark){.holiday{background:#3a2a1c;color:#f6e3c8;border-color:#5a4330}}
+.h2dn{display:inline-block;width:26px;vertical-align:-5px;margin-right:6px}
+h2{color:var(--ink)}
 </style></head><body>
 <style>
 .top{display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);background:var(--br);color:var(--on)}
@@ -250,11 +282,28 @@ V.cash0=()=>{
   <div class="card"><h3>${t('7. Owner check')}</h3>${d.confirmed?`<p>${esc(t('Confirmed by {n}, {t}',{n:sn(d.confirmed.by),t:dfmt(d.confirmed.at)}))}</p>${adm?`<button class="btn alt" data-a="dunconf">${t('Reopen')}</button>`:''}`:adm?`<button class="btn" data-a="dconf">${t('Confirm day')}</button>`:`<p class="note">${t('Waiting for Alazar or Mahlet to confirm.')}</p>`}</div>`;
 };
 
+
+// ---- donut drawing (original, simple) ----
+const DONUT=(glaze,sprinkles)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="44" fill="#c98a4b"/><path d="M50 12c22 0 40 16 40 36 0 6-5 6-8 10-4 5-1 11-7 13s-8-5-13-3-6 9-12 8-6-8-11-9-9 5-13 1 1-10-3-14-9-3-10-9C7 28 27 12 50 12z" fill="${glaze}"/><circle cx="50" cy="50" r="13" fill="#fbf7f3"/>${sprinkles?['M30 30l6 3','M64 26l5-4','M72 46l6 2','M26 52l-3 6','M40 70l6-2','M62 66l3 6','M47 24l1 6','M78 34l2-6'].map((d,i)=>`<path d="${d}" stroke="${['#e94f6b','#4fb3e9','#f2c94c','#6fcf97','#ffffff'][i%5]}" stroke-width="3.2" stroke-linecap="round"/>`).join(''):''}</svg>`;
+// ---- Ethiopian holiday greeting ----
+const HOLIDAYS=[
+ ['2026-12-31','2027-01-08','እንኳን ለገና በዓል አደረሳችሁ!','Happy Genna (Ethiopian Christmas) · January 7'],
+ ['2027-01-15','2027-01-20','እንኳን ለጥምቀት በዓል አደረሳችሁ!','Happy Timket · January 19'],
+ ['2027-03-06','2027-03-11','ዒድ ሙባረክ! እንኳን ለዒድ አልፈጥር በዓል አደረሳችሁ!','Eid al-Fitr Mubarak'],
+ ['2027-04-27','2027-05-03','እንኳን ለብርሃነ ትንሣኤው አደረሳችሁ! መልካም የፋሲካ በዓል!','Happy Fasika (Easter) · May 2'],
+ ['2027-05-13','2027-05-18','ዒድ ሙባረክ! እንኳን ለዒድ አል-አድሐ በዓል አደረሳችሁ!','Eid al-Adha Mubarak'],
+ ['2027-09-06','2027-09-13','እንኳን ለአዲሱ ዓመት አደረሳችሁ! መልካም አዲስ ዓመት!','Happy Ethiopian New Year (Enkutatash) · September 11'],
+ ['2027-09-24','2027-09-29','እንኳን ለመስቀል በዓል አደረሳችሁ!','Happy Meskel · September 27'],
+ ['2027-12-31','2028-01-08','እንኳን ለገና በዓል አደረሳችሁ!','Happy Genna (Ethiopian Christmas) · January 7'],
+ ['2028-01-15','2028-01-20','እንኳን ለጥምቀት በዓል አደረሳችሁ!','Happy Timket · January 20'],
+];
+function holiday(){const d=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);const h=HOLIDAYS.find(x=>d>=x[0]&&d<=x[1]);
+  return h?`<div class="holiday">${DONUT('#f7d6e0',true)}<div>${h[2]}<small>${h[3]} · ${'መልካም በዓል!'}</small></div></div>`:''}
 V.login=()=>{
   if(S.pick){const s=staff(S.pick);return `<div class="card" style="max-width:420px;margin:auto"><h2>${esc(s.name)}</h2><p class="note">${t(!s.needsPin?'Enter your PIN.':'First time: choose a 6-digit PIN you will remember.')}</p>
   <form data-form="pin"><input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="6" aria-label="PIN" style="width:100%;font-size:24px;letter-spacing:.4em;text-align:center"><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1">${t(!s.needsPin?'Log in':'Set PIN')}</button><button type="button" class="btn alt" data-a="unpick">${t('Back')}</button></div></form></div>`}
   if(!S.staff.length)return `<div class="card"><h2>No staff yet</h2><p class="note">The staff list is empty. Ask Claude to load the starter staff.</p></div>`;
-  return `<img class="hero" src="logo.png" alt="MADE est. 1980"><h2>Who is working? · ማን ነው የሚሰራው?</h2><p class="note">Tap your name. · ስምዎን ይንኩ።</p>`+Object.keys(ROLES).map(r=>{const l=S.staff.filter(s=>s.role===r&&s.active!==false);return l.length?`<h3 style="margin-top:18px">${ROLES[r]} · ${AM[ROLES[r]]}</h3><div class="grid">${l.map(s=>`<button data-a="pick" data-id="${esc(s.id)}">${esc(s.name)}<small>${s.note?esc(s.note)+' · ':''}${!s.needsPin?(s.lang==='am'?AM['PIN set']:'PIN set'):(s.lang==='am'?AM['New: set PIN']:'New: set PIN')}</small></button>`).join('')}</div>`:''}).join('');
+  return holiday()+`<div class="welcome"><span class="dn d1">${DONUT('#5a3420',true)}</span><span class="dn d2">${DONUT('#f7d6e0',true)}</span><span class="dn d3">${DONUT('#fff3df',false)}</span><img class="hero" src="logo.png" alt="MADE est. 1980"><h2>Who is working? · ማን ነው የሚሰራው?</h2><p>Tap your name. · ስምዎን ይንኩ።</p></div>`+Object.keys(ROLES).map(r=>{const l=S.staff.filter(s=>s.role===r&&s.active!==false);return l.length?`<div class="role">${ROLES[r]} · ${AM[ROLES[r]]}</div><div class="grid">${l.map(s=>`<button data-a="pick" data-id="${esc(s.id)}"><span class="av">${esc((s.name||'?').trim().charAt(0).toUpperCase())}</span><span class="tx">${esc(s.name)}<small>${s.note?esc(s.note)+' · ':''}${!s.needsPin?(s.lang==='am'?AM['PIN set']:'PIN set'):(s.lang==='am'?AM['New: set PIN']:'New: set PIN')}</small></span></button>`).join('')}</div>`:''}).join('');
 };
 V.send=()=>{
   const mine=S.moves.filter(m=>m.type==='handover'&&!m.confirmAt);
@@ -344,7 +393,7 @@ function draw(){
   const tabs=TABS[S.me.role]||[];if(!tabs.some(x=>x[0]===S.tab))S.tab=tabs[0]?.[0];
   nav.hidden=tabs.length<2;nav.innerHTML=tabs.map(([k,l])=>`<button class="${k===S.tab?'on':''}" data-t="${k}">${t(l)}</button>`).join('');
   who.innerHTML=`${esc(S.me.name)}<br><button data-out>${t('Log out')}</button>`;
-  app.innerHTML=(V[S.tab]||V.login)();
+  app.innerHTML=holiday()+(V[S.tab]||V.login)();
   hydrate();
 }
 function render(){const a=document.activeElement;if(app.contains(a)&&a.matches('input,select,textarea')){pend=true;return}pend=false;draw()}
