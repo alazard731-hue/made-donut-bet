@@ -8,7 +8,8 @@
 /* VOICE warm, plain, counter-side tool. IDEA the paper handover slip between kitchen and counter, now signed twice.
    PICTURE the working screen itself. COLOUR the logo's brown #926f4f and white (official theme), red only for missing. TYPE Josefin Sans (logo lettering) + Nunito Sans.
    LAYOUT top bar, tabs, one calm column of cards; tables scroll on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a140f);--card:light-dark(#f8f3ee,#241b14);--ink:light-dark(#33251a,#f3ebe2);--mut:light-dark(#6f5a48,#bba895);--br:#926f4f;--on:#fff;--acc:light-dark(#926f4f,#d2b394);--gold:var(--acc);--line:light-dark(#e9dfd5,#3b2e24);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdeceb,#3a1a18)}
+:root{color-scheme:light;--bg:#fff;--card:#f8f3ee;--ink:#33251a;--mut:#6f5a48;--br:#926f4f;--on:#fff;--acc:#926f4f;--gold:#926f4f;--line:#e9dfd5;--bad:#b3261e;--badbg:#fdeceb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a140f;--card:#241b14;--ink:#f3ebe2;--mut:#bba895;--acc:#d2b394;--gold:#d2b394;--line:#3b2e24;--bad:#ff8a80;--badbg:#3a1a18}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -69,7 +70,7 @@ const hm=t=>t?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'
 const dfmt=t=>new Date(t).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});
 const birr=n=>Math.round(n).toLocaleString()+' Br';
 const AM={'Night count':'የማታ ቆጠራ','Night cash count':'የማታ የካሽ ቆጠራ','Count the cash from today\'s sales (not the change float that stays in the drawer). Put it in the envelope, write the amount and date on it, and enter the same amount here.':'የዛሬውን የሽያጭ ብር ይቁጠሩ (በመሳቢያው የሚቀረውን መልስ ብር አይጨምሩ)። በኤንቨሎፕ ያስገቡ፣ መጠኑንና ቀኑን ይጻፉበት፣ ተመሳሳዩን መጠን እዚህ ያስገቡ።','Cash in the envelope':'በኤንቨሎፕ ያለው ብር','Save':'አስቀምጥ','Saved: {v} at {t}':'ተቀምጧል፡ {v} በ{t}','Odoo closes by itself at 11 pm. You do not need to close the session in Odoo.':'ኦዱ (Odoo) ከምሽቱ 5 ሰዓት በራሱ ይዘጋል። በኦዱ ሴሽኑን መዝጋት አያስፈልግዎትም።','Use only ONE device for the cashier POS, and never close it while orders are still sending.':'ለካሽየር POS አንድ መሳሪያ ብቻ ይጠቀሙ፤ ትዕዛዞች እየተላኩ እያሉ አይዝጉት።','Night count by {n}: {v}':'የማታ ቆጠራ በ{n}፡ {v}','Night count and morning count differ by {v}':'የማታና የጠዋት ቆጠራ በ{v} ይለያያሉ','From Odoo':'ከኦዱ (Odoo) የመጣ','Filled from Odoo automatically at {t}. Check it, or change it if something is wrong.':'በ{t} ከኦዱ (Odoo) በራሱ ተሞልቷል። ያረጋግጡ፤ ስህተት ካለ ያስተካክሉ።','Sync from Odoo now':'አሁን ከኦዱ (Odoo) አምጣ','Syncing…':'በማምጣት ላይ…',
-'Owner / admin':'ባለቤት / አድሚን','Manager':'ማናጀር','Accountant':'አካውንታንት','Chef':'ሼፍ','Cake counter':'ኬክ ካውንተር','Cashier':'ካሽየር',
+'Barista':'ባሪስታ','Drinks to make':'የሚዘጋጁ መጠጦች','Tap to start':'ለመጀመር ይንኩ','Tap once so the tablet can ring for new drinks.':'አዲስ መጠጥ ሲመጣ ታብሌቱ እንዲጮህ አንድ ጊዜ ይንኩ።','No drinks waiting.':'የሚጠብቅ መጠጥ የለም።','Done':'ተሰርቷል','To go':'ለመውሰድ','Table':'ጠረጴዛ','Order':'ትዕዛዝ','Checked {t}':'የታየው {t}','No connection to Odoo. Retrying…':'ከኦዱ (Odoo) ጋር ግንኙነት የለም። እንደገና በመሞከር ላይ…','Show done':'የተሰሩትን አሳይ','Hide done':'የተሰሩትን ደብቅ','Owner / admin':'ባለቤት / አድሚን','Manager':'ማናጀር','Accountant':'አካውንታንት','Chef':'ሼፍ','Cake counter':'ኬክ ካውንተር','Cashier':'ካሽየር',
 'Send to counter':'ወደ ካውንተር ላክ','Returns':'ተመላሾች','Today':'ዛሬ','My shift':'የኔ ሺፍት','Enter sales':'ሽያጭ አስገባ','Shifts':'ሺፍቶች','Weekly report':'ሳምንታዊ ሪፖርት','Log out':'ውጣ',
 'Enter your PIN.':'ፒንዎን ያስገቡ።','First time: choose a 6-digit PIN you will remember.':'የመጀመሪያ ጊዜ፡ የማይረሱትን ባለ 6 ቁጥር ፒን ይምረጡ።','Log in':'ግባ','Set PIN':'ፒን አስቀምጥ','Back':'ተመለስ','PIN set':'ፒን አለ','New: set PIN':'አዲስ፡ ፒን ያስገቡ',
 'Enter how many of each item you are handing over now. The counter confirms each line.':'አሁን የሚያስረክቡትን የእያንዳንዱን እቃ ብዛት ያስገቡ። ካውንተሩ እያንዳንዱን ያረጋግጣል።',
@@ -142,10 +143,10 @@ const AM={'Night count':'የማታ ቆጠራ','Night cash count':'የማታ የ�
 const S={sync:[],staff:[],products:[],shifts:[],moves:[],days:[],paychannels:[],day:null,got:{},me:null,pick:null,tab:null,sel:null,salesSel:null,draft:{},arm:null};
 const isAm=()=>((S.me||S.staff.find(s=>s.id===S.pick))?.lang==='am');
 const t=(s,v)=>{let o=isAm()&&AM[s]?AM[s]:s;if(v)for(const k in v)o=o.split('{'+k+'}').join(v[k]);return o};
-const ROLES={admin:'Owner / admin',manager:'Manager',accountant:'Accountant',chef:'Chef',counter:'Cake counter',cashier:'Cashier'};
+const ROLES={admin:'Owner / admin',manager:'Manager',accountant:'Accountant',chef:'Chef',counter:'Cake counter',cashier:'Cashier',barista:'Barista'};
 const OV=[['cash','Daily cash'],['overview','Shifts'],['sales','Enter sales'],['week','Weekly report']];
-const TABS={chef:[['send','Send to counter'],['returns','Returns'],['log','Today']],counter:[['shift','My shift']],cashier:[['night','Night count'],['sales','Enter sales']],accountant:OV,
- manager:[...OV,['night','Night count'],['free','Free items']],admin:[...OV,['night','Night count'],['free','Free items'],['setup','Setup'],['send','Send to counter'],['shift','Counter view'],['returns','Chef returns']]};
+const TABS={chef:[['send','Send to counter'],['returns','Returns'],['log','Today']],counter:[['shift','My shift']],cashier:[['night','Night count'],['sales','Enter sales']],barista:[['bar','Drinks to make']],accountant:OV,
+ manager:[...OV,['night','Night count'],['free','Free items']],admin:[...OV,['night','Night count'],['free','Free items'],['bar','Barista'],['setup','Setup'],['send','Send to counter'],['shift','Counter view'],['returns','Chef returns']]};
 let db=null,pend=false;
 const SB_URL='https://jgzmmywrtsrimvrmtlbe.supabase.co',SB_KEY='sb_publishable_hNMvcfbs7M_Sv8k7K311Zg_p4IDA7K3';
 const SB=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
@@ -288,6 +289,22 @@ V.night=()=>{const d=S.days.find(x=>x.id===today()),nc=d?.nightCount;
   <div class="row"><div class="nm">${t('Cash in the envelope')}</div><input type="number" step="0.01" min="0" inputmode="decimal" id="nc" style="width:150px" value="${esc(nc?.amount??'')}" ${d?.confirmed?'disabled':''}>${d?.confirmed?'':`<button class="btn" data-a="nsave">${t('Save')}</button>`}</div>
   ${nc?`<p><b>${esc(t('Saved: {v} at {t}',{v:money(nc.amount),t:hm(nc.at)}))}</b> · ${esc(sn(nc.by))}</p>`:''}
   <p class="note">${t('Odoo closes by itself at 11 pm. You do not need to close the session in Odoo.')}</p><div class="note">⚠ ${t('Use only ONE device for the cashier POS, and never close it while orders are still sending.')}</div></div>`};
+const BAR={on:false,orders:[],at:0,fail:false,showDone:false,seen:{},timer:null,ac:null};
+let BARDONE={};try{BARDONE=JSON.parse(localStorage.getItem('barDone')||'{}')}catch(x){}
+function barSave(){try{localStorage.setItem('barDone',JSON.stringify(BARDONE))}catch(x){}}
+function beep(){try{const ac=BAR.ac;if(!ac)return;[0,0.35,0.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=d===0.35?1320:988;g.gain.setValueAtTime(0.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(0.6,ac.currentTime+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+d+0.3);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+0.32)});if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(x){}}
+async function barPoll(){if(!S.me||S.tab!=='bar')return;const r=await fn2('odoo-sync',{action:'drinks'});
+  if(!r||r.error||!r.orders){BAR.fail=true;if(S.tab==='bar')draw();return}
+  BAR.fail=false;BAR.at=Date.now();let fresh=false;
+  r.orders.forEach(o=>o.lines.forEach(l=>{if(!BAR.seen[l.id]){if(BAR.primed&&!BARDONE[l.id])fresh=true;BAR.seen[l.id]=1}}));
+  BAR.primed=true;BAR.orders=r.orders;if(fresh)beep();if(S.tab==='bar')draw()}
+function barStart(){if(BAR.timer)return;barPoll();BAR.timer=setInterval(barPoll,10000);try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{})}catch(x){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&BAR.on){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{})}catch(x){}barPoll()}});
+V.bar=()=>{
+  if(!BAR.on)return `<div class="card" style="text-align:center"><h2>${t('Drinks to make')}</h2><p class="note">${t('Tap once so the tablet can ring for new drinks.')}</p><button class="btn" data-a="barstart" style="font-size:24px;padding:24px 40px">${t('Tap to start')}</button></div>`;
+  const list=BAR.orders.map(o=>({o,ls:o.lines.filter(l=>BAR.showDone||!BARDONE[l.id])})).filter(x=>x.ls.length);
+  return `${BAR.fail?`<div class="issue">${t('No connection to Odoo. Retrying…')}</div>`:''}<p class="note">${BAR.at?esc(t('Checked {t}',{t:hm(BAR.at)})):''} · <a href="#" data-a="bartoggle">${t(BAR.showDone?'Hide done':'Show done')}</a></p>`+
+  (list.map(({o,ls})=>`<div class="card" style="border-left:8px solid var(--br)"><div class="row" style="border:0"><div class="nm" style="font-size:22px">${t('Order')} ${esc(o.num)}${o.table?` · ${t('Table')} ${esc(o.table)}`:''}${o.togo?` · <span class="chip flagged">${t('To go')}</span>`:''}<small>${hm(o.at)}</small></div></div>${ls.map(l=>`<div class="row"><div class="nm" style="font-size:20px;${BARDONE[l.id]?'text-decoration:line-through;opacity:.5':''}">${esc(l.qty)} × ${esc(l.name)}</div>${BARDONE[l.id]?'':`<button class="btn" data-a="bardone" data-id="${esc(l.id)}" style="min-width:110px;min-height:56px">${t('Done')}</button>`}</div>`).join('')}</div>`).join('')||`<div class="card"><p style="font-size:20px">${t('No drinks waiting.')}</p></div>`)};
 V.sales=()=>{
   const l=S.shifts.filter(s=>s.closedAt&&Date.now()-s.closedAt<14*864e5).sort((a,b)=>b.openedAt-a.openedAt),sh=l.find(s=>s.id===S.salesSel);
   if(sh)return `<div class="card"><button class="btn alt" data-a="sback">${t('← Back')}</button><h2 style="margin-top:12px">${esc(t("Sales for {n}'s shift",{n:sn(sh.staffId)}))}</h2><p class="note">${t('{d}, {a}–{b}. In Odoo POS, filter orders to these times and enter how many of each item were sold.',{d:dfmt(sh.openedAt),a:hm(sh.openedAt),b:hm(sh.closedAt)})}</p>${groups('sale',prods(),p=>sh.sales?.[p.id]??'')}<div style="margin-top:14px"><button class="btn" data-a="ssave" data-id="${esc(sh.id)}">${t('Save sales')}</button></div></div>`;
@@ -384,6 +401,9 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
   case 'nsave':{const v=document.getElementById('nc').value;if(v==='')return err('Enter the counted amount.');const id=today(),nc={amount:+v,by:me,at:now};if(S.days.some(x=>x.id===id))await upd('days/'+id,{nightCount:nc});else await put('days/'+id,{date:id,createdBy:me,createdAt:now,expected:{},received:{},tips:[],unusual:[],cashCounted:null,deposit:null,confirmed:null,nightCount:nc});break}
   case 'osess':{b.disabled=true;const r=await fn2('odoo-sync',{action:'sessions'});b.disabled=false;if(r.error||!r.sessions)return err(r.error||'Odoo check failed');S.oSess=r.sessions;draw();break}
   case 'oclose':{if(S.arm!=='oclose'){S.arm='oclose';draw();return}S.arm=null;b.disabled=true;b.textContent=t('Syncing…');const r=await fn2('odoo-sync',{action:'close'});b.disabled=false;if(r.error)return err(r.error);S.oSess=null;draw();if(r.ok===false)err('Odoo did not close: see the message in red');break}
+  case 'barstart':{try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!BAR.ac)BAR.ac=new C();if(BAR.ac&&BAR.ac.resume)BAR.ac.resume()}catch(x){}BAR.on=true;beep();barStart();draw();break}
+  case 'bardone':{BARDONE[id]=Date.now();const cut=Date.now()-3*864e5;Object.keys(BARDONE).forEach(k=>{if(BARDONE[k]<cut)delete BARDONE[k]});barSave();draw();break}
+  case 'bartoggle':{e.preventDefault();BAR.showDone=!BAR.showDone;draw();break}
   case 'otest':case 'osync':{b.disabled=true;b.textContent=t('Syncing…');const r=await fn2('odoo-sync',a==='otest'?{action:'test'}:{action:'sync',daysBack:7});b.disabled=false;b.textContent=t(a==='otest'?'Test connection':'Sync from Odoo now');if(r.error||r.ok===false)err(r.error||'Odoo sync failed');break}
   case 'askclaude':await upd('days/'+S.day,{claude:{status:'requested',by:me,at:now}});break;
   case 'uadd':{const d=S.days.find(x=>x.id===S.day);await upd('days/'+d.id,{unusual:[...(d.unusual||[]),{time:'',ch:chans()[0].id,amount:0,note:'',outcome:'Still checking'}]});break}
@@ -426,7 +446,7 @@ async function startApp(){if(started)return;started=true;
   const sub=(k,q)=>q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));S.got[k]=1;if(k==='staff'&&S.me)S.me=staff(S.me.id)||S.me;render()},()=>err('Could not save. Check your connection.'));
   sub('staff',db.collection('staff'));sub('products',db.collection('products'));sub('shifts',db.collection('shifts'));sub('moves',db.collection('moves'));
   sub('days',db.collection('days'));sub('paychannels',db.collection('paychannels'));if(['admin','manager','accountant'].includes(S.me.role))sub('sync',db.collection('sync'));}
-let idle;const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(async()=>{if(S.me){await SB.auth.signOut();location.reload()}},20*60*1000)};
+let idle;const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(async()=>{if(S.me&&S.me.role!=='barista'){await SB.auth.signOut();location.reload()}},20*60*1000)};
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));resetIdle();
 (async()=>{
   const {data,error}=await SB.from('docs').select('id,data').eq('collection','staff');
