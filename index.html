@@ -101,7 +101,7 @@ const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+
 const hm=t=>t?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—';
 const dfmt=t=>new Date(t).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});
 const birr=n=>Math.round(n).toLocaleString()+' Br';
-const AM={'Ask the kitchen':'ከኩሽና ይጠይቁ','Enter how many of each item the counter needs, then send. The kitchen phone rings.':'ካውንተሩ የሚፈልገውን ብዛት ያስገቡ፣ ከዚያ ይላኩ። የኩሽናው ስልክ ይጮኻል።','Note for the chef (optional)':'ለሼፉ ማስታወሻ (አማራጭ)','Send request':'ጥያቄ ላክ','Your requests today':'የዛሬ ጥያቄዎችዎ','Waiting for the chef':'ሼፉን በመጠበቅ ላይ','Chef is preparing':'ሼፉ እያዘጋጀ ነው','Chef said not now':'ሼፉ አሁን አይሆንም አለ','Requests from the counter':'ከካውንተር የመጡ ጥያቄዎች','No requests waiting.':'የሚጠብቅ ጥያቄ የለም።','Fill in and send':'ሞልተህ ላክ','Not now':'አሁን አይሆንም','Turn on sound':'ድምፅ አብራ','Sound is on':'ድምፅ በርቷል','Enter at least one quantity.':'ቢያንስ አንድ ብዛት ያስገቡ።','The amounts are filled in below. Check them and press Send to counter.':'ብዛቶቹ ከታች ተሞልተዋል። ያረጋግጡና ወደ ካውንተር ላክ ይጫኑ።','{n} at {t}':'{n} በ{t}','Night count':'የማታ ቆጠራ','Night cash count':'የማታ የካሽ ቆጠራ','Count the cash from today\'s sales (not the change float that stays in the drawer). Put it in the envelope, write the amount and date on it, and enter the same amount here.':'የዛሬውን የሽያጭ ብር ይቁጠሩ (በመሳቢያው የሚቀረውን መልስ ብር አይጨምሩ)። በኤንቨሎፕ ያስገቡ፣ መጠኑንና ቀኑን ይጻፉበት፣ ተመሳሳዩን መጠን እዚህ ያስገቡ።','Cash in the envelope':'በኤንቨሎፕ ያለው ብር','Save':'አስቀምጥ','Saved: {v} at {t}':'ተቀምጧል፡ {v} በ{t}','Odoo closes by itself at 11 pm. You do not need to close the session in Odoo.':'ኦዱ (Odoo) ከምሽቱ 5 ሰዓት በራሱ ይዘጋል። በኦዱ ሴሽኑን መዝጋት አያስፈልግዎትም።','Use only ONE device for the cashier POS, and never close it while orders are still sending.':'ለካሽየር POS አንድ መሳሪያ ብቻ ይጠቀሙ፤ ትዕዛዞች እየተላኩ እያሉ አይዝጉት።','Night count by {n}: {v}':'የማታ ቆጠራ በ{n}፡ {v}','Night count and morning count differ by {v}':'የማታና የጠዋት ቆጠራ በ{v} ይለያያሉ','From Odoo':'ከኦዱ (Odoo) የመጣ','Filled from Odoo automatically at {t}. Check it, or change it if something is wrong.':'በ{t} ከኦዱ (Odoo) በራሱ ተሞልቷል። ያረጋግጡ፤ ስህተት ካለ ያስተካክሉ።','Sync from Odoo now':'አሁን ከኦዱ (Odoo) አምጣ','Syncing…':'በማምጣት ላይ…',
+const AM={'Added ✓':'ተጨምሯል ✓','Added. Check the amounts below and press Send to counter.':'ተጨምሯል። ከታች ያሉትን ብዛቶች ያረጋግጡና ወደ ካውንተር ላክ ይጫኑ።','Your login expired. Please log in again.':'መግቢያዎ ጊዜው አልፏል። እባክዎ እንደገና ይግቡ።','No internet on this device.':'በዚህ መሳሪያ ላይ ኢንተርኔት የለም።','Ask the kitchen':'ከኩሽና ይጠይቁ','Enter how many of each item the counter needs, then send. The kitchen phone rings.':'ካውንተሩ የሚፈልገውን ብዛት ያስገቡ፣ ከዚያ ይላኩ። የኩሽናው ስልክ ይጮኻል።','Note for the chef (optional)':'ለሼፉ ማስታወሻ (አማራጭ)','Send request':'ጥያቄ ላክ','Your requests today':'የዛሬ ጥያቄዎችዎ','Waiting for the chef':'ሼፉን በመጠበቅ ላይ','Chef is preparing':'ሼፉ እያዘጋጀ ነው','Chef said not now':'ሼፉ አሁን አይሆንም አለ','Requests from the counter':'ከካውንተር የመጡ ጥያቄዎች','No requests waiting.':'የሚጠብቅ ጥያቄ የለም።','Fill in and send':'ሞልተህ ላክ','Not now':'አሁን አይሆንም','Turn on sound':'ድምፅ አብራ','Sound is on':'ድምፅ በርቷል','Enter at least one quantity.':'ቢያንስ አንድ ብዛት ያስገቡ።','The amounts are filled in below. Check them and press Send to counter.':'ብዛቶቹ ከታች ተሞልተዋል። ያረጋግጡና ወደ ካውንተር ላክ ይጫኑ።','{n} at {t}':'{n} በ{t}','Night count':'የማታ ቆጠራ','Night cash count':'የማታ የካሽ ቆጠራ','Count the cash from today\'s sales (not the change float that stays in the drawer). Put it in the envelope, write the amount and date on it, and enter the same amount here.':'የዛሬውን የሽያጭ ብር ይቁጠሩ (በመሳቢያው የሚቀረውን መልስ ብር አይጨምሩ)። በኤንቨሎፕ ያስገቡ፣ መጠኑንና ቀኑን ይጻፉበት፣ ተመሳሳዩን መጠን እዚህ ያስገቡ።','Cash in the envelope':'በኤንቨሎፕ ያለው ብር','Save':'አስቀምጥ','Saved: {v} at {t}':'ተቀምጧል፡ {v} በ{t}','Odoo closes by itself at 11 pm. You do not need to close the session in Odoo.':'ኦዱ (Odoo) ከምሽቱ 5 ሰዓት በራሱ ይዘጋል። በኦዱ ሴሽኑን መዝጋት አያስፈልግዎትም።','Use only ONE device for the cashier POS, and never close it while orders are still sending.':'ለካሽየር POS አንድ መሳሪያ ብቻ ይጠቀሙ፤ ትዕዛዞች እየተላኩ እያሉ አይዝጉት።','Night count by {n}: {v}':'የማታ ቆጠራ በ{n}፡ {v}','Night count and morning count differ by {v}':'የማታና የጠዋት ቆጠራ በ{v} ይለያያሉ','From Odoo':'ከኦዱ (Odoo) የመጣ','Filled from Odoo automatically at {t}. Check it, or change it if something is wrong.':'በ{t} ከኦዱ (Odoo) በራሱ ተሞልቷል። ያረጋግጡ፤ ስህተት ካለ ያስተካክሉ።','Sync from Odoo now':'አሁን ከኦዱ (Odoo) አምጣ','Syncing…':'በማምጣት ላይ…',
 'Barista':'ባሪስታ','Drinks to make':'የሚዘጋጁ መጠጦች','Tap to start':'ለመጀመር ይንኩ','Tap once so the tablet can ring for new drinks.':'አዲስ መጠጥ ሲመጣ ታብሌቱ እንዲጮህ አንድ ጊዜ ይንኩ።','No drinks waiting.':'የሚጠብቅ መጠጥ የለም።','Done':'ተሰርቷል','To go':'ለመውሰድ','Table':'ጠረጴዛ','Order':'ትዕዛዝ','Checked {t}':'የታየው {t}','No connection to Odoo. Retrying…':'ከኦዱ (Odoo) ጋር ግንኙነት የለም። እንደገና በመሞከር ላይ…','Show done':'የተሰሩትን አሳይ','Hide done':'የተሰሩትን ደብቅ','Owner / admin':'ባለቤት / አድሚን','Manager':'ማናጀር','Accountant':'አካውንታንት','Chef':'ሼፍ','Cake counter':'ኬክ ካውንተር','Cashier':'ካሽየር',
 'Send to counter':'ወደ ካውንተር ላክ','Returns':'ተመላሾች','Today':'ዛሬ','My shift':'የኔ ሺፍት','Enter sales':'ሽያጭ አስገባ','Shifts':'ሺፍቶች','Weekly report':'ሳምንታዊ ሪፖርት','Log out':'ውጣ',
 'Enter your PIN.':'ፒንዎን ያስገቡ።','First time: choose a 6-digit PIN you will remember.':'የመጀመሪያ ጊዜ፡ የማይረሱትን ባለ 6 ቁጥር ፒን ይምረጡ።','Log in':'ግባ','Set PIN':'ፒን አስቀምጥ','Back':'ተመለስ','PIN set':'ፒን አለ','New: set PIN':'አዲስ፡ ፒን ያስገቡ',
@@ -183,8 +183,11 @@ let db=null,pend=false;
 const SB_URL='https://jgzmmywrtsrimvrmtlbe.supabase.co',SB_KEY='sb_publishable_hNMvcfbs7M_Sv8k7K311Zg_p4IDA7K3';
 const SB=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 const err=m=>{errEl.textContent=t(m);errEl.style.display='block';setTimeout(()=>errEl.style.display='none',5000)};
-const put=(p,o)=>db.doc(p).set(o).catch(()=>err('Could not save. Check your connection.'));
-const upd=(p,o)=>db.doc(p).update(o).catch(()=>err('Could not save. Check your connection.'));
+const isAuthErr=e=>e&&(e.status===401||/JWT|PGRST30|not authenticated|refresh token/i.test(String(e.message||'')+String(e.code||'')));
+const dbErr=e=>{if(isAuthErr(e)){err('Your login expired. Please log in again.');setTimeout(async()=>{try{await SB.auth.signOut({scope:'local'})}catch(x){}location.reload()},2500);return}err(navigator.onLine===false?'No internet on this device.':'Could not save. Check your connection.')};
+const save=async f=>{try{await f();return true}catch(e){if(isAuthErr(e)){try{const {error}=await SB.auth.refreshSession();if(!error){await f();return true}}catch(e2){e=e2}}dbErr(e);return false}};
+const put=(p,o)=>save(()=>db.doc(p).set(o));
+const upd=(p,o)=>save(()=>db.doc(p).update(o));
 const staff=id=>S.staff.find(s=>s.id===id),prod=id=>S.products.find(p=>p.id===id);
 const dn=p=>isAm()&&p.am?p.am+' ('+p.name+')':p.name;
 const sn=id=>id==='odoo'?'Odoo':staff(id)?.name||'—',pn=id=>{const p=prod(id);return p?dn(p):'Item'};
@@ -317,7 +320,7 @@ function alerts(){if(!S.me)return;const r=S.me.role;let ring=false;
   ALERT.primed=true;if(ring)beep()}
 V.send=()=>{
   const mine=S.moves.filter(m=>m.type==='handover'&&!m.confirmAt),rq=S.moves.filter(m=>m.type==='request'&&(m.status==='open'||m.status==='filling')).sort((a,b)=>a.at-b.at);
-  return `<div class="card" style="border-left:8px solid var(--br)"><div class="row" style="border:0"><h2 style="margin:0;flex:1">${t('Requests from the counter')}</h2>${soundBtn()}</div>${rq.length?rq.map(m=>`<div class="row"><div class="nm" style="font-size:18px">${esc(reqTxt(m))}<small>${esc(t('{n} at {t}',{n:sn(m.by),t:hm(m.at)}))}${m.note?' · '+esc(m.note):''}</small></div><button class="btn" data-a="rqfill" data-id="${esc(m.id)}">${t('Fill in and send')}</button> <button class="btn alt" data-a="rqno" data-id="${esc(m.id)}">${t('Not now')}</button></div>`).join(''):`<p class="note">${t('No requests waiting.')}</p>`}</div><div class="card"><h2>${t('Send to counter')}</h2><p class="note">${t('Enter how many of each item you are handing over now. The counter confirms each line.')}</p>${groups('send',stocked().filter(p=>S.me.role==='admin'||p.source!=='supplier'))}
+  return `<div class="card" style="border-left:8px solid var(--br)"><div class="row" style="border:0"><h2 style="margin:0;flex:1">${t('Requests from the counter')}</h2>${soundBtn()}</div>${rq.length?rq.map(m=>`<div class="row"><div class="nm" style="font-size:18px">${esc(reqTxt(m))}<small>${esc(t('{n} at {t}',{n:sn(m.by),t:hm(m.at)}))}${m.note?' · '+esc(m.note):''}</small></div>${(S.draft.sendReq||[]).includes(m.id)?`<span class="chip" style="font-size:16px">${t('Added ✓')}</span>`:`<button class="btn" data-a="rqfill" data-id="${esc(m.id)}">${t('Fill in and send')}</button>`} <button class="btn alt" data-a="rqno" data-id="${esc(m.id)}">${t('Not now')}</button></div>`).join(''):`<p class="note">${t('No requests waiting.')}</p>`}</div><div class="card"><h2>${t('Send to counter')}</h2><p class="note">${t('Enter how many of each item you are handing over now. The counter confirms each line.')}</p>${groups('send',stocked().filter(p=>S.me.role==='admin'||p.source!=='supplier'))}
   <div style="margin-top:14px"><button class="btn" data-a="send">${t('Send to counter')}</button></div></div>
   <div class="card"><h3>${t('Waiting for the counter to confirm')}</h3>${mine.length?mine.map(m=>`<div class="row"><div class="nm">${esc(pn(m.pid))}<small>${esc(t('{q} sent at {t} by {n}',{q:m.qty,t:hm(m.at),n:sn(m.by)}))}</small></div>${m.by===S.me.id||S.me.role==='admin'?`<button class="btn alt" data-a="cancel" data-id="${esc(m.id)}">${t('Cancel')}</button>`:''}</div>`).join(''):`<p class="note">${t('Nothing waiting.')}</p>`}</div>`;
 };
@@ -418,7 +421,7 @@ app.addEventListener('change',e=>{const dv=e.target.dataset.dv,tp=e.target.datas
   if(tp&&d){const[i,k]=tp.split('|');const l=(d.tips||[]).map(x=>({...x}));if(l[+i]){l[+i][k]=k==='amount'?(+e.target.value||0):e.target.value.slice(0,80);upd('days/'+d.id,{tips:l})}return}
   const f=e.target.dataset.f;if(!f)return;const[c,id,k]=f.split('|');let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(k==='price'||k==='maxPay')v=+v||0;upd(c+'/'+id,{[k]:v})});
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.tab=b.dataset.t;S.sel=null;S.salesSel=null;S.arm=null;draw()}});
-who.addEventListener('click',async e=>{if(e.target.closest('[data-out]')){await SB.auth.signOut();location.reload()}});
+who.addEventListener('click',async e=>{if(e.target.closest('[data-out]')){await SB.auth.signOut({scope:'local'});location.reload()}});
 app.addEventListener('submit',async e=>{e.preventDefault();const s=staff(S.pick),pin=document.getElementById('pin').value.trim();
   if(!/^\d{6}$/.test(pin))return err('Use 6 digits.');const btn=e.target.querySelector('.btn');btn.disabled=true;
   try{if(s.needsPin){const r=await fn('firstpin',{staffId:s.id,pin});if(r.error)throw new Error(r.error)}
@@ -430,8 +433,8 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
   switch(a){
   case 'pick':S.pick=id;draw();document.getElementById('pin')?.focus();break;
   case 'unpick':S.pick=null;draw();break;
-  case 'send':{if(!total('send'))return err('Enter at least one quantity.');for(const p of stocked()){const q=num('send',p.id);if(q)await put('moves/'+uid(),{type:'handover',pid:p.id,qty:q,by:me,at:now,shiftId:null})}S.draft.send={};draw();break}
-  case 'cancel':db.doc('moves/'+id).delete().catch(()=>err('Could not save. Check your connection.'));break;
+  case 'send':{if(!total('send'))return err('Enter at least one quantity.');b.disabled=true;for(const p of stocked()){const q=num('send',p.id);if(!q)continue;if(await put('moves/'+uid(),{type:'handover',pid:p.id,qty:q,by:me,at:now,shiftId:null}))delete S.draft.send[p.id];else{draw();return}}for(const r of (S.draft.sendReq||[])){const m=S.moves.find(x=>x.id===r);if(m&&m.status==='open')await upd('moves/'+r,{status:'filled',doneBy:me,doneAt:now})}S.draft.send={};S.draft.sendReq=[];draw();break}
+  case 'cancel':save(()=>db.doc('moves/'+id).delete());break;
   case 'rcv':{const sh=openShift();if(!sh)return err('Start a shift first.');await upd('moves/'+id,{confirmQty:num('rcv',id,S.moves.find(m=>m.id===id)?.qty),confirmBy:me,confirmAt:now,shiftId:sh.id});break}
   case 'ret':{const sh=openShift(),q=parseInt(document.getElementById('rq').value,10);if(!sh)return err('Start a shift first.');if(!(q>0))return err('Enter a quantity.');
     await put('moves/'+uid(),{type:'return',pid:document.getElementById('rp').value,qty:q,reason:document.getElementById('rr').value,by:me,at:now,shiftId:sh.id});break}
@@ -466,9 +469,9 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
   case 'sound':{try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!BAR.ac)BAR.ac=new C();if(BAR.ac&&BAR.ac.resume)BAR.ac.resume()}catch(x){}beep();draw();break}
   case 'rqsend':{if(!total('req'))return err('Enter at least one quantity.');const items={};stocked().forEach(p=>{const q=num('req',p.id);if(q)items[p.id]=q});
     await put('moves/'+uid(),{type:'request',items,note:(document.getElementById('rqn')?.value||'').slice(0,120),by:me,at:now,status:'open',shiftId:openShift()?.id||null});S.draft.req={};draw();break}
-  case 'rqcancel':db.doc('moves/'+id).delete().catch(()=>err('Could not save. Check your connection.'));break;
+  case 'rqcancel':save(()=>db.doc('moves/'+id).delete());break;
   case 'rqno':await upd('moves/'+id,{status:'declined',doneBy:me,doneAt:now});break;
-  case 'rqfill':{const m=S.moves.find(x=>x.id===id);if(!m)break;S.draft.send={};Object.entries(m.items||{}).forEach(([k,v])=>{S.draft.send[k]=String(v)});await upd('moves/'+id,{status:'filled',doneBy:me,doneAt:now});draw();err('The amounts are filled in below. Check them and press Send to counter.');break}
+  case 'rqfill':{const m=S.moves.find(x=>x.id===id);if(!m)break;const rl=S.draft.sendReq||(S.draft.sendReq=[]);if(rl.includes(id))break;rl.push(id);const d=S.draft.send||(S.draft.send={});Object.entries(m.items||{}).forEach(([k,v])=>{d[k]=String((parseInt(d[k],10)||0)+(+v||0))});draw();err('Added. Check the amounts below and press Send to counter.');break}
   case 'barstart':{try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!BAR.ac)BAR.ac=new C();if(BAR.ac&&BAR.ac.resume)BAR.ac.resume()}catch(x){}BAR.on=true;beep();barStart();draw();break}
   case 'bardone':{id.split(',').forEach(k=>{BARDONE[k]=Date.now()});const cut=Date.now()-3*864e5;Object.keys(BARDONE).forEach(k=>{if(BARDONE[k]<cut)delete BARDONE[k]});barSave();draw();break}
   case 'bartoggle':{e.preventDefault();BAR.showDone=!BAR.showDone;draw();break}
@@ -498,10 +501,10 @@ async function fn2(name,body){const {data:{session}}=await SB.auth.getSession();
 async function fn(action,body){const {data:{session}}=await SB.auth.getSession();
   const r=await fetch(SB_URL+'/functions/v1/staff-admin',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session?.access_token||SB_KEY)},body:JSON.stringify({action,...body})});
   try{return await r.json()}catch(x){return {error:'Server error'}}}
-const MAPS={},EMIT={};
+const MAPS={},EMIT={},LOAD={};let lastLoad=0;const reloadAll=()=>{if(Date.now()-lastLoad<15000)return;lastLoad=Date.now();Object.values(LOAD).forEach(f=>f())};
 db={collection:name=>{const q={orderBy:()=>q,limit:()=>q,onSnapshot(cb,ecb){const map=MAPS[name]=MAPS[name]||new Map();
     EMIT[name]=()=>cb({docs:[...map.entries()].map(([id,data])=>({id,data:()=>data}))});
-    SB.from('docs').select('id,data').eq('collection',name).then(({data,error})=>{if(error){ecb&&ecb(error);return}map.clear();data.forEach(r=>map.set(r.id,r.data));EMIT[name]()})}};return q},
+    LOAD[name]=()=>SB.from('docs').select('id,data').eq('collection',name).then(({data,error})=>{if(error){ecb&&ecb(error);return}map.clear();data.forEach(r=>map.set(r.id,r.data));EMIT[name]()});LOAD[name]()}};return q},
   doc:path=>{const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1),bump=f=>{const m=MAPS[c];if(m){f(m);EMIT[c]&&EMIT[c]()}};
     return {set:async o=>{const {error}=await SB.from('docs').upsert({collection:c,id,data:o});if(error)throw error;bump(m=>m.set(id,o))},
       update:async p=>{const {error}=await SB.rpc('doc_merge',{c,i:id,patch:p});if(error)throw error;bump(m=>m.set(id,{...(m.get(id)||{}),...p}))},
@@ -510,11 +513,12 @@ let started=false;
 async function startApp(){if(started)return;started=true;
   const {data:{session}}=await SB.auth.getSession();S.me=staff(session?.user?.id)||null;if(!S.me){started=false;draw();return}
   SB.channel('docs-all').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.eventType==='DELETE'?p.old:p.new;const m=MAPS[r.collection];if(!m)return;
-    if(p.eventType==='DELETE')m.delete(r.id);else m.set(r.id,r.data);if(r.collection==='staff'&&S.me)S.me=staff(S.me.id)||S.me;EMIT[r.collection]&&EMIT[r.collection]()}).subscribe();
-  const sub=(k,q)=>q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k==='moves')alerts();S.got[k]=1;if(k==='staff'&&S.me)S.me=staff(S.me.id)||S.me;render()},()=>err('Could not save. Check your connection.'));
+    if(p.eventType==='DELETE')m.delete(r.id);else m.set(r.id,r.data);if(r.collection==='staff'&&S.me)S.me=staff(S.me.id)||S.me;EMIT[r.collection]&&EMIT[r.collection]()}).subscribe(st=>{if(st==='SUBSCRIBED'){if(S.subbed)reloadAll();S.subbed=true}});
+  window.addEventListener('online',reloadAll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadAll()});
+  const sub=(k,q)=>q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k==='moves')alerts();S.got[k]=1;if(k==='staff'&&S.me)S.me=staff(S.me.id)||S.me;render()},e=>dbErr(e));
   sub('staff',db.collection('staff'));sub('products',db.collection('products'));sub('shifts',db.collection('shifts'));sub('moves',db.collection('moves'));
   sub('days',db.collection('days'));sub('paychannels',db.collection('paychannels'));if(['admin','manager','accountant'].includes(S.me.role))sub('sync',db.collection('sync'));}
-let idle;const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(async()=>{if(S.me&&S.me.role!=='barista'){await SB.auth.signOut();location.reload()}},20*60*1000)};
+let idle;const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(async()=>{if(S.me&&!['barista','chef'].includes(S.me.role)){await SB.auth.signOut({scope:'local'});location.reload()}},20*60*1000)};
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));resetIdle();
 (async()=>{
   const {data,error}=await SB.from('docs').select('id,data').eq('collection','staff');
